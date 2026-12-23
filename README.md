@@ -8,6 +8,8 @@ This repository is source-available so you can inspect and audit the code. It is
 [LICENSE.txt](LICENSE.txt) for what is permitted. To play, install a published release; building this repository alone
 does not produce a playable package.
 
+AI tools helped write this code; the author directs, edits, reviews, and tests it.
+
 ## Repository layout
 
 ```text
