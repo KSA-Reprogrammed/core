@@ -1,0 +1,37 @@
+{
+  // Physics profiles, by name. A profile governs the star systems it lists ("Systems") and the resized copies it makes
+  // of others ("Copies": new system id -> system copied, sharing its art). Systems no profile governs keep the game's
+  // own physics. Every field but the name is optional:
+  //   World         factors on a copy's sizes: RadiusScale, OrbitScale, AtmosphereScale, DayLengthScale,
+  //                 TerrainHeightScale (1 each), HomeAtmosphereTop (m, where the home sky ends; else where its air thins)
+  //   KspAero       KSP's aerodynamics over the game's: rocket-like drag below Mach 1.3, where the game's supersonic
+  //                 law holds a floor, and lift from ported KSP fins and wings (false)
+  //   Reentry       HeatingMultiplier on the convective flux (1), HeatOfAblation of ablators in J/kg (4e6)
+
+  "Kerbol": {
+    "Systems": ["Kerbol", "KerbolLite", "KerbolInterstellar"],
+    "KspAero": true,
+    "Reentry": { "HeatingMultiplier": 3.2 }
+  },
+
+  // The Solar System at Kerbal scale: Earth 600 km across with a 70 km sky, a 6 hour day, 1 g.
+  "KSRSS": {
+    "Copies": { "Ksrss": "Sol", "KsrssLite": "SolLite" },
+    "World": {
+      "RadiusScale": 0.09417673834562863,   // 600 km / 6371 km
+      "OrbitScale": 0.09417673834562863,
+      "AtmosphereScale": 0.8,
+      "DayLengthScale": 0.2500975101686357,  // Kerbin's sidereal day / Earth's
+      "TerrainHeightScale": 0.5,
+      "HomeAtmosphereTop": 70000
+    },
+    "KspAero": true,
+    "Reentry": { "HeatingMultiplier": 3.2 }
+  },
+
+  // The real Solar System, as the game has it; only ablators are real-world strong for 8 km/s returns.
+  "Sol": {
+    "Systems": ["Sol", "SolLite", "SolDense", "SolSystemInterstellar"],
+    "Reentry": { "HeatOfAblation": 2e7 }
+  }
+}

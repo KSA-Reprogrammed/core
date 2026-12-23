@@ -1,0 +1,263 @@
+{
+  // Campaign rules. The experiments' figures are Kerbalism's (The Unlicense), the science multipliers and the folding
+  // dish's range Probes Before Crew's (MIT): see NOTICES.txt. tools/build_content.py makes campaign.json of this: it adds the tech
+  // nodes from techtree.json and sorts every part of the game into a node with the "PartNodes" rules.
+  //
+  // Units are those of the source: megabytes, seconds, electric charge (EC). Deviations from the
+  // source are noted beside the figures.
+
+  "HomeBody": "Earth",
+
+  // Funds come from milestones and contracts, never from science, as in KSP. Facility IDs match the space center's facilities.json.
+  "Economy": {
+    "StartingFunds": 25000,
+    "Facilities": [
+      { "Id": "vab", "Title": "Vehicle Assembly Building", "UpgradeCosts": [ 112000, 422000 ], "Limit": "PartCount", "Limits": [ 30, 255 ] },
+      { "Id": "sph", "Title": "Spaceplane Hangar", "UpgradeCosts": [ 112000, 422000 ], "Limit": "PartCount", "Limits": [ 30, 255 ] },
+      { "Id": "launchpad", "Title": "Launch Pad", "UpgradeCosts": [ 25000, 141000 ], "Limit": "LaunchMassTonnes", "Limits": [ 18, 140 ] },
+      { "Id": "runway", "Title": "Runway", "UpgradeCosts": [ 37000, 141000 ], "Limit": "LaunchMassTonnes", "Limits": [ 18, 140 ] },
+      { "Id": "rnd", "Title": "Research and Development", "UpgradeCosts": [ 225000, 845000 ], "Limit": "NodeScienceCost", "Limits": [ 100, 500 ] },
+      { "Id": "tracking", "Title": "Tracking Station", "UpgradeCosts": [ 75000, 281000 ], "Limit": "PatchesAhead", "Limits": [ 0, 2 ] },
+      { "Id": "mission", "Title": "Mission Control", "UpgradeCosts": [ 37000, 141000 ], "Limit": "ActiveContracts", "Limits": [ 2, 7 ] },
+      { "Id": "astronaut", "Title": "Astronaut Complex", "UpgradeCosts": [ 37000, 141000 ], "Limit": "ActiveCrew", "Limits": [ 5, 12 ] },
+      { "Id": "admin", "Title": "Administration", "UpgradeCosts": [ 75000, 281000 ], "Limit": "ActiveStrategies", "Limits": [ 1, 3, 5 ] }
+    ]
+  },
+
+  // One EC is worth this many joules of the game's batteries. 100 puts the native 10 kJ battery bank on a
+  // par with a 100 EC battery of the source game.
+  "JoulesPerEc": 100,
+
+  // CommNet / Kerbalism link maths. HomeAntennaPower is a level-1 tracking station. RangeScale stretches
+  // ranges from the source game's small solar system to real distances (Earth-Moon / Kerbin-Mun = 32).
+  "Link": {
+    "HomeAntennaPower": 2000000000,
+    "RangeScale": 32,
+    "SignalExponent": 6,
+    "ActiveEcFactor": 1.5,
+    "IdleEcFactor": 0.04,
+    // Home power at each level of the tracking station, as in KSP.
+    "HomeAntennaPowers": [ 2000000000, 50000000000, 250000000000 ],
+    // The home body receives at its space center only (KSP without extra ground stations).
+    "HomeStation": true
+  },
+
+  // Science multipliers per situation. Earth, Luna, Mercury, Venus, Mars and its moons, Jupiter and its
+  // moons and the Sun take the values of their counterparts in the source (Kerbin, Mun, Moho, Eve, Duna, Ike,
+  // Jool, Tylo, Sun); those beyond Jupiter the outer planets' ones; "*" (the source's Dres) covers everything else.
+  // Altitude thresholds in metres; where none is given, flying high starts at a quarter of the atmosphere's
+  // height and high space at 0.4 body radii.
+  "Bodies": [
+    { "Id": "*", "Landed": 4, "Splashed": 4, "FlyingLow": 3, "FlyingHigh": 3, "SpaceLow": 3, "SpaceHigh": 3 },
+    { "Id": "Sol", "Landed": 2.5, "Splashed": 2.5, "FlyingLow": 2.5, "FlyingHigh": 2.5, "SpaceLow": 6, "SpaceHigh": 2.5, "Star": true },
+    { "Id": "Earth", "Landed": 0.8, "Splashed": 0.8, "FlyingLow": 0.8, "FlyingHigh": 0.8, "SpaceLow": 1.5, "SpaceHigh": 1.5,
+      "FlyingHighAltitude": 18000, "SpaceHighAltitude": 2000000 },
+    { "Id": "Luna", "Landed": 3, "Splashed": 3, "FlyingLow": 2, "FlyingHigh": 2, "SpaceLow": 2, "SpaceHigh": 2, "SpaceHighAltitude": 500000 },
+    { "Id": "Mercury", "Landed": 5, "Splashed": 5, "FlyingLow": 4, "FlyingHigh": 4, "SpaceLow": 4, "SpaceHigh": 4 },
+    { "Id": "Venus", "Landed": 4, "Splashed": 4, "FlyingLow": 3, "FlyingHigh": 3, "SpaceLow": 3, "SpaceHigh": 3 },
+    { "Id": "Mars", "Landed": 4, "Splashed": 4, "FlyingLow": 3, "FlyingHigh": 3, "SpaceLow": 3, "SpaceHigh": 3 },
+    { "Id": "Phobos", "Landed": 4, "Splashed": 4, "FlyingLow": 3, "FlyingHigh": 3, "SpaceLow": 3, "SpaceHigh": 3 },
+    { "Id": "Deimos", "Landed": 4, "Splashed": 4, "FlyingLow": 3, "FlyingHigh": 3, "SpaceLow": 3, "SpaceHigh": 3 },
+    { "Id": "Jupiter", "Landed": 5, "Splashed": 5, "FlyingLow": 5, "FlyingHigh": 5, "SpaceLow": 3.5, "SpaceHigh": 3.5 },
+    { "Id": "Io", "Landed": 5, "Splashed": 5, "FlyingLow": 4, "FlyingHigh": 4, "SpaceLow": 4, "SpaceHigh": 4 },
+    { "Id": "Europa", "Landed": 5, "Splashed": 5, "FlyingLow": 4, "FlyingHigh": 4, "SpaceLow": 4, "SpaceHigh": 4 },
+    { "Id": "Ganymede", "Landed": 5, "Splashed": 5, "FlyingLow": 4, "FlyingHigh": 4, "SpaceLow": 4, "SpaceHigh": 4 },
+    { "Id": "Callisto", "Landed": 5, "Splashed": 5, "FlyingLow": 4, "FlyingHigh": 4, "SpaceLow": 4, "SpaceHigh": 4 },
+    { "Id": "Saturn", "Landed": 5.5, "Splashed": 5.5, "FlyingLow": 5.5, "FlyingHigh": 5.5, "SpaceLow": 4, "SpaceHigh": 4 },
+    { "Id": "Titan", "Landed": 6, "Splashed": 6, "FlyingLow": 5, "FlyingHigh": 5, "SpaceLow": 5, "SpaceHigh": 5 },
+    { "Id": "Uranus", "Landed": 6, "Splashed": 6, "FlyingLow": 6, "FlyingHigh": 6, "SpaceLow": 4.5, "SpaceHigh": 4.5 },
+    { "Id": "Neptune", "Landed": 6.5, "Splashed": 6.5, "FlyingLow": 6.5, "FlyingHigh": 6.5, "SpaceLow": 5, "SpaceHigh": 5 },
+    { "Id": "Triton", "Landed": 6.5, "Splashed": 6.5, "FlyingLow": 5.5, "FlyingHigh": 5.5, "SpaceLow": 5.5, "SpaceHigh": 5.5 },
+    { "Id": "Pluto", "Landed": 6, "Splashed": 6, "FlyingLow": 5, "FlyingHigh": 5, "SpaceLow": 5, "SpaceHigh": 5 },
+    { "Id": "Charon", "Landed": 6, "Splashed": 6, "FlyingLow": 5, "FlyingHigh": 5, "SpaceLow": 5, "SpaceHigh": 5 }
+    // The Kerbol system's rows (KSP's bodies and the Outer Planets Mod's) are made on the player's machine from their
+    // install by tools/port_kerbol.py and added by tools/build_content.py --bodies.
+  ],
+
+  // The rules follow the home body of the system the game runs (HomeBody above is for a system that names none).
+  // RangeScale per home: 32 at Earth as above, 1 at Kerbin, where distances are the source's own.
+  "Homes": [
+    { "Body": "Earth", "RangeScale": 32 },
+    { "Body": "Kerbin", "RangeScale": 1 }
+  ],
+
+  // value, size, duration and EC rate as configured in the source install.
+  "Experiments": [
+    { "Id": "kerbalism_TELEMETRY", "Title": "Flight Telemetry", "ScienceValue": 2, "DataMb": 0.75, "DurationSeconds": 30, "EcPerSecond": 0.052,
+      "Situations": [ "SrfLanded@Biomes", "SrfSplashed@Biomes", "FlyingLow@Biomes", "FlyingHigh@Biomes", "InSpaceLow", "InSpaceHigh" ] },
+    { "Id": "kerbalism_LITE", "Title": "Sunlight Readings", "ScienceValue": 2, "DataMb": 0.25, "DurationSeconds": 10, "EcPerSecond": 0.03,
+      "Situations": [ "InSpaceLow", "InSpaceHigh" ] },
+    { "Id": "kerbalism_MITE", "Title": "Ionosphere Magnetic Survey", "ScienceValue": 3, "DataMb": 3.26, "DurationSeconds": 755, "EcPerSecond": 0.085,
+      "Situations": [ "InSpaceLow@Biomes", "InSpaceHigh" ], "Bodies": "Atmospheric", "MinInclination": 70, "MaxInclination": 120 },
+    { "Id": "kerbalism_SITE", "Title": "Orbital Dust Count", "ScienceValue": 5, "DataMb": 12.4, "DurationSeconds": 3645, "EcPerSecond": 0.15,
+      "Situations": [ "InSpaceLow", "InSpaceHigh@Biomes" ], "Bodies": "NotStar" },
+    // SCANsat's mapping science, values as Kerbalism's SCANsat support has them. Never collected by time: a scanner's
+    // new coverage of its kind, times DataMb, goes onto the vessel's drives (Observation/ScannerStep.cs). The duration
+    // and EC rate are placeholders the rules require; the scanner pays its own EC.
+    { "Id": "SCANsatAltimetryLoRes", "Title": "Low resolution altimetry map", "ScienceValue": 10, "DataMb": 150, "DurationSeconds": 1, "EcPerSecond": 1,
+      "Situations": [ "InSpaceHigh" ] },
+    { "Id": "SCANsatAltimetryHiRes", "Title": "High resolution altimetry map", "ScienceValue": 20, "DataMb": 400, "DurationSeconds": 1, "EcPerSecond": 1,
+      "Situations": [ "InSpaceHigh" ] },
+    { "Id": "SCANsatBiomeAnomaly", "Title": "Biome and anomaly map", "ScienceValue": 25, "DataMb": 600, "DurationSeconds": 1, "EcPerSecond": 1,
+      "Situations": [ "InSpaceHigh" ] },
+    { "Id": "SCANsatResources", "Title": "Resource map", "ScienceValue": 10, "DataMb": 300, "DurationSeconds": 1, "EcPerSecond": 1,
+      "Situations": [ "InSpaceHigh" ] },
+    { "Id": "SCANsatVisual", "Title": "Visual map", "ScienceValue": 15, "DataMb": 300, "DurationSeconds": 1, "EcPerSecond": 1,
+      "Situations": [ "InSpaceHigh" ] },
+    { "Id": "temperatureScan", "Title": "Temperature Reading", "ScienceValue": 3, "DataMb": 0.45, "DurationSeconds": 138, "EcPerSecond": 0.002,
+      "Situations": [ "Surface@Biomes", "FlyingLow@Biomes", "FlyingHigh", "InSpaceLow", "InSpaceHigh" ] },
+    { "Id": "geigerCounter", "Title": "Radiation Reading", "ScienceValue": 4, "DataMb": 0.5, "DurationSeconds": 497, "EcPerSecond": 0.005,
+      "Situations": [ "Surface@Biomes", "FlyingLow", "FlyingHigh", "Space" ] },
+    { "Id": "barometerScan", "Title": "Pressure Reading", "ScienceValue": 9, "DataMb": 3.5, "DurationSeconds": 916, "EcPerSecond": 0.05,
+      "Situations": [ "Surface@Biomes", "FlyingLow@Biomes", "FlyingHigh" ], "Bodies": "Atmospheric" },
+    { "Id": "mysteryGoo", "Title": "Fluid Sample Watch", "ScienceValue": 6, "DataMb": 429, "DurationSeconds": 641, "EcPerSecond": 0.18,
+      "Situations": [ "SrfLanded", "SrfSplashed", "FlyingLow", "FlyingHigh", "InSpaceLow", "InSpaceHigh" ], "SampleRuns": 1 },
+    { "Id": "mobileMaterialsLab", "Title": "Materials Exposure", "ScienceValue": 18, "DataMb": 3084, "DurationSeconds": 1246, "EcPerSecond": 2.04,
+      "Situations": [ "SrfLanded", "SrfSplashed", "FlyingLow", "FlyingHigh", "InSpaceLow", "InSpaceHigh" ], "SampleRuns": 1 },
+    { "Id": "seismicScan", "Title": "Seismic Reading", "ScienceValue": 12, "DataMb": 200, "DurationSeconds": 317248, "EcPerSecond": 0.0076,
+      "Situations": [ "SrfLanded@Biomes" ] },
+    { "Id": "gravityScan", "Title": "Gravity Reading", "ScienceValue": 16, "DataMb": 26014, "DurationSeconds": 1959086, "EcPerSecond": 0.041,
+      "Situations": [ "Surface@Biomes", "InSpaceLow", "InSpaceHigh" ] },
+    // The crew's own: a report from anyone aboard, and on EVA a report and a sample of the ground (gathered on the spot,
+    // so it never runs out; the Astronaut Complex at level 2 first). Suits carry no electric charge here, so the EVA
+    // ones draw none (the source's 0.02 and 0.067 EC/s).
+    { "Id": "crewReport", "Title": "Crew Observations", "ScienceValue": 3, "DataMb": 0.2, "DurationSeconds": 294, "EcPerSecond": 0.01,
+      "Situations": [ "Surface@Biomes", "FlyingLow", "FlyingHigh", "InSpaceLow", "InSpaceHigh" ], "Crewed": true },
+    { "Id": "evaReport", "Title": "Spacewalk Observations", "ScienceValue": 10, "DataMb": 0.25, "DurationSeconds": 45, "EcPerSecond": 0,
+      "Situations": [ "Surface@Biomes", "InSpaceLow", "InSpaceHigh" ] },
+    { "Id": "surfaceSample", "Title": "Ground Sample", "ScienceValue": 22, "DataMb": 986, "DurationSeconds": 55, "EcPerSecond": 0,
+      "Situations": [ "SrfLanded@Biomes" ], "Gathered": true, "Needs": { "Facility": "astronaut", "Level": 2 } },
+    // Tarsier Space Technology, as Kerbalism reads a stock experiment: value = scienceCap,
+    // data = baseValue x dataScale. The telescope's data comes by pictures, not by running.
+    { "Id": "TarsierSpaceTech.SpaceTelescope", "Title": "Telescope Imaging", "ScienceValue": 25, "DataMb": 60, "DurationSeconds": 1, "EcPerSecond": 0,
+      "Situations": [ "InSpaceLow", "InSpaceHigh" ] },
+    { "Id": "TarsierSpaceTech.ChemCam", "Title": "Laser Spectrometry", "ScienceValue": 18, "DataMb": 37.5, "DurationSeconds": 1, "EcPerSecond": 0,
+      "Situations": [ "SrfLanded@Biomes" ], "Bodies": "NotStar" }
+  ],
+
+  // What a probe core's slots can hold, and the research that makes each choice available.
+  "SetupGroups": [
+    { "Id": "UnmannedExperiments", "Setups": [
+      { "ExperimentId": "kerbalism_TELEMETRY", "Node": "start" },
+      { "ExperimentId": "temperatureScan", "Node": "engineering101" },
+      { "ExperimentId": "geigerCounter", "Node": "engineering101" },
+      { "ExperimentId": "kerbalism_LITE", "Node": "engineering101" },
+      { "ExperimentId": "kerbalism_MITE", "Node": "generalRocketry" },
+      { "ExperimentId": "kerbalism_SITE", "Node": "advRocketry" },
+      { "ExperimentId": "seismicScan", "Node": "electronics" }
+    ] }
+  ],
+
+  "Equipment": [
+    // Probe cores: one slot (two after basicScience) and a small drive. They cannot transmit by themselves.
+    { "PartId": "CoreCommandC_Prefab_ProbeCoreSmallA", "Drive": { "DataMb": 0.5, "SampleSlots": 0 },
+      "Slots": { "Group": "UnmannedExperiments", "Count": 1, "Upgrades": [ { "Node": "basicScience", "Slots": 2 } ] } },
+    { "PartId": "CoreCommandC_Prefab_ProbeCoreMediumA", "Drive": { "DataMb": 1, "SampleSlots": 0 },
+      "Slots": { "Group": "UnmannedExperiments", "Count": 1, "Upgrades": [ { "Node": "basicScience", "Slots": 2 } ] } },
+    { "PartId": "CoreCommandC_Prefab_ProbeCoreLargeA", "Drive": { "DataMb": 2, "SampleSlots": 0 },
+      "Slots": { "Group": "UnmannedExperiments", "Count": 1, "Upgrades": [ { "Node": "basicScience", "Slots": 2 } ] } },
+
+    // Crewed parts: a crew report, and storage for files and samples.
+    { "PartId": "CoreCommandA_Prefab_MediumCapsuleVariantA", "Experiments": [ "crewReport" ], "Drive": { "DataMb": 2, "SampleSlots": 3 } },
+    { "PartId": "CoreCommandB_Prefab_SmallLanderA", "Experiments": [ "crewReport" ], "Drive": { "DataMb": 3, "SampleSlots": 2 } },
+    { "PartId": "CoreCommandB_Prefab_SmallLanderB", "Experiments": [ "crewReport" ], "Drive": { "DataMb": 3, "SampleSlots": 2 } },
+    // A character on EVA: its reports and samples, and pockets for any amount of data, carried aboard when it boards.
+    { "PartId": "KittenBackPackPart", "Experiments": [ "evaReport", "surfaceSample" ], "Drive": { "DataMb": 0, "SampleSlots": 0, "Unlimited": true } },
+
+    // Instruments. Sample experiments carry their own container.
+    { "PartId": "KsaScience_Thermometer", "Experiments": [ "temperatureScan" ] },
+    { "PartId": "KsaScience_GeigerCounter", "Experiments": [ "geigerCounter" ] },
+    { "PartId": "KsaScience_Barometer", "Experiments": [ "barometerScan" ] },
+    { "PartId": "KsaScience_Seismometer", "Experiments": [ "seismicScan" ] },
+    { "PartId": "KsaScience_Gravimeter", "Experiments": [ "gravityScan" ] },
+    { "PartId": "KsaScience_GooCanister", "Experiments": [ "mysteryGoo" ], "Drive": { "DataMb": 0, "SampleSlots": 1, "Private": true } },
+    { "PartId": "KsaScience_MaterialsBay", "Experiments": [ "mobileMaterialsLab" ], "Drive": { "DataMb": 0, "SampleSlots": 4, "Private": true } },
+
+    // Antennas: rate and EC cost are Kerbalism's; the folding dish's power is Probes Before Crew's.
+    { "PartId": "KsaScience_Antenna8", "Transmitter": { "MbPerSecond": 0.0015, "EcPerSecond": 0.012, "AntennaPower": 250000 } },
+    { "PartId": "KsaScience_Antenna16", "Transmitter": { "MbPerSecond": 0.0022, "EcPerSecond": 0.02, "AntennaPower": 500000 } },
+    { "PartId": "KsaScience_AntennaHG5", "Transmitter": { "MbPerSecond": 0.0045, "EcPerSecond": 0.08, "AntennaPower": 20000000, "Relay": true } },
+    { "PartId": "KsaScience_AntennaDTSM1", "Transmitter": { "MbPerSecond": 0.025, "EcPerSecond": 0.055, "AntennaPower": 2000000000 } }
+  ],
+
+  // Which tech node unlocks which part: the first pattern (a regular expression searched in the part id)
+  // that matches decides. Every part of the game and of this mod must match one. Placement follows the
+  // source tree where a part has a counterpart there, and size class otherwise: 0.5 m and 1 m parts early,
+  // 2 m at advRocketry or heavyRocketry, 3 m at heavierRocketry.
+  "PartNodes": [
+    [ "KsaScience_(Thermometer|GooCanister|Antenna8)$", "start" ],
+    [ "KsaScience_GeigerCounter$", "engineering101" ],
+    [ "KsaScience_Antenna16$", "survivability" ],
+    [ "KsaScience_Barometer$", "stability" ],
+    [ "KsaScience_(AntennaHG5|MaterialsBay)$", "basicScience" ],
+    [ "KsaScience_Seismometer$", "landing" ],
+    [ "KsaScience_AntennaDTSM1$", "advElectrics" ],
+    [ "KsaScience_Gravimeter$", "electronics" ],
+
+    // Not player parts (capsule interior, EVA backpack, placeholder light): never locked.
+    [ "CoreIVASpaceA_|^KittenBackPackPart$|^LightPart$", "start" ],
+    [ "ProbeCoreSmallA$", "start" ],
+    [ "ProbeCoreMediumA$", "survivability" ],
+    [ "ProbeCoreLargeA$", "basicScience" ],
+    [ "MediumCapsuleVariantA$", "simpleCommandModules" ],
+    [ "SmallLander", "landing" ],
+
+    [ "_SRB[ABC]\\d$", "start" ],
+    [ "_SRBCSegment", "basicRocketry" ],
+    [ "_LES", "enhancedSurvivability" ],
+    [ "_SRBD|SRB1WForwardSkirt", "generalRocketry" ],
+    [ "_SRBE|SRB2WForwardSkirt", "heavyRocketry" ],
+    [ "EngineA4$", "basicRocketry" ],
+    [ "EngineA[36]$", "generalRocketry" ],
+    [ "EngineA[25]$", "advRocketry" ],
+    [ "FusionTorch|MagneticScoop", "fusionRockets" ],
+    [ "MagneticTrap", "exoticFuelStorage" ],
+    [ "AntimatterRam", "antimatterPower" ],
+
+    [ "RCSSmall|_MP1WHalfH|RadialMP", "flightControl" ],
+    [ "RCSMedium|_MP1W1H|BaypartTank", "advFlightControl" ],
+    [ "RCSLarge", "specializedControl" ],
+    [ "FuelPortA$", "fuelSystems" ],
+    [ "_LF1W", "basicRocketry" ],
+    [ "_LF2W[12]H", "advRocketry" ],
+    [ "_LF2W4H", "heavyRocketry" ],
+    [ "_LF3W3H", "heavierRocketry" ],
+    [ "_LF3W6H", "largeVolumeContainment" ],
+
+    [ "RadialDecouplerSmall", "stability" ],
+    [ "RadialDecouplerLarge", "heavyRocketry" ],
+    [ "Decoupler(Quarter|Half|1)W", "engineering101" ],
+    [ "Decoupler2W", "advRocketry" ],
+    [ "Decoupler3W", "heavierRocketry" ],
+    [ "DockingPort", "specializedConstruction" ],
+
+    [ "RadialBatterySmall", "start" ],
+    [ "RadialBatteryMedium|SolarPanelFixed|LightSmall", "survivability" ],
+    [ "InlineBattery1W|SolarPanelTracker", "electrics" ],
+    [ "InlineBattery2W|BayFuelcell", "advElectrics" ],
+
+    [ "Nosecone05W", "start" ],
+    [ "Nosecone1WBlunt", "basicRocketry" ],
+    [ "Nosecone1W", "generalRocketry" ],
+    [ "Nosecone2W", "advRocketry" ],
+    [ "AeroshroudLarge", "generalConstruction" ],
+    [ "Aeroshroud", "stability" ],
+    [ "(Interstage|BridgingAdapter|EnginePlate)\\w*3W", "heavierRocketry" ],
+    [ "(Interstage|BridgingAdapter)\\w*2W|EnginePlate", "advRocketry" ],
+    [ "Interstage", "generalRocketry" ],
+    [ "BridgingAdapter", "basicRocketry" ],
+
+    [ "StructuralA_Prefab_Panel|StrutCube|SurfaceAttachMount|Handrail|Ladder", "generalConstruction" ],
+    [ "StrutHex|StrutOcto|Truss|ServiceModuleA_", "advConstruction" ],
+
+    // Heat shields and their fairings, by size as the source places its own (2.5 m, 3.75 m). Further nodes are
+    // fallbacks for a tree without the first (the mod's own: where stock places them, landing and advLanding's parent).
+    [ "Heatshield3W", "advHeatManagement", "landing" ],
+    [ "Heatshield2", "heatManagementSystems", "landing" ],
+    [ "RadialParachuteMedium", "survivability" ],
+    [ "RadialParachuteSmall|ParachuteBay|SupplyLocker|CoreLifeSupportA_Prefab_(Air|Water)Tank", "enhancedSurvivability" ],
+    [ "HabitatModule2W", "shortTermHabitation" ],
+    [ "HabitatModule3W", "longTermHabitation" ],
+    [ "LandingLeg", "landing" ]
+  ]
+}

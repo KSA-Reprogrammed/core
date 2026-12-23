@@ -1,0 +1,12 @@
+{
+ "site": {"latitude": 28.6119, "longitude": -80.60412690984597},
+ "buildings": [
+  {"id": "vab", "model": "Ksc_OSSNTR_Tier4VerticalAssemblyBuilding", "label": "Vehicle Assembly Building", "east": 0, "north": 0, "heading": 0, "opens": "editor"},
+  {"id": "lcc", "model": "Ksc_OSSNTR_Tier4LaunchControlCentre", "label": "Launch Control Centre", "east": 260, "north": 450, "heading": 0, "opens": ""},
+  {"id": "admin", "model": "Ksc_OSSNTR_AdministrationBuilding", "label": "Administration", "east": 520, "north": 0, "heading": 0, "opens": ""},
+  {"id": "research", "model": "Ksc_OSSNTR_research_complex", "label": "Research and Development", "east": 260, "north": -450, "heading": 0, "opens": ""},
+  {"id": "tracking", "model": "Ksc_OSSNTR_tracking_station_complex", "label": "Tracking Station", "east": -260, "north": -450, "heading": 0, "opens": ""},
+  {"id": "hangar", "model": "Ksc_OSSNTR_LargeHangarsOpen", "label": "Hangars", "east": -576, "north": 0, "heading": 0, "opens": ""},
+  {"id": "observatory", "model": "Ksc_OSSNTR_observatory_complex", "label": "Observatory", "east": -260, "north": 450, "heading": 0, "opens": ""}
+ ]
+}

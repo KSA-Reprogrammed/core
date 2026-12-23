@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Campaign.Core/Campaign.Core.csproj" />
+    <Project Path="src/Campaign.Ksa/Campaign.Ksa.csproj" />
+    <Project Path="src/Vab.Core/Vab.Core.csproj" />
+    <Project Path="src/Vab.Ksa/Vab.Ksa.csproj" />
+    <Project Path="src/KSAMainMenu/KSAMainMenu.csproj" />
+    <Project Path="src/RealAtmospheres/RealAtmospheres.csproj" />
+    <Project Path="src/Reprogrammed/Reprogrammed.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Campaign.Core.Tests/Campaign.Core.Tests.csproj" />
+    <Project Path="tests/Vab.Core.Tests/Vab.Core.Tests.csproj" />
+  </Folder>
+</Solution>

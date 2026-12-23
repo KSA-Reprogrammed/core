@@ -1,0 +1,33 @@
+{
+  "Replace": [
+    {
+      "Id": "ReachSpace",
+      "Event": "ReachSpace",
+      "Title": "Spaceflight Clearance",
+      "ShortTitle": "Clearance",
+      "Headline": "Spaceflight clearance logged above {body}.",
+      "Objective": "Reach space above {body}",
+      "Scope": "Global",
+      "Body": "@home",
+      "Intro": true,
+      "PassiveReward": { "Funds": 15000, "Science": 3, "Reputation": 4 }
+    }
+  ],
+  "Remove": ["DepthRecord"],
+  "Add": [
+    {
+      "Id": "LunaSurveyAltitude",
+      "Event": "AltitudeRecord",
+      "Title": "Lunar Survey Altitude",
+      "ShortTitle": "Lunar",
+      "Headline": "Lunar survey mark: {value}",
+      "Objective": "Survey {body} at altitude",
+      "Body": "Luna",
+      "Thresholds": [100000, 225000, 280000],
+      "PassiveReward": { "Funds": 30000, "Science": 9, "Reputation": 3 },
+      "ContractBase": { "Funds": 8000, "Science": 4, "Reputation": 2 },
+      "Exploration": [{ "At": "Away", "Rank": 2, "RecordTier": 1 }]
+    }
+  ],
+  "Destinations": { "Luna": 2.75 }
+}

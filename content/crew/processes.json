@@ -1,0 +1,12 @@
+{
+  // Kerbalism 3.44's processes on crew parts (KerbalismConfig/Profiles/Default.cfg: ProcessController on every part
+  // with crew, capacity 1.67 a seat), as they work on the game's own life support.
+  // Take this file out and the game's life support runs on its own.
+  "CrewPerSeat": 1.67,
+  "Processes": [
+    // "scrubber": 0.025 EC/s for one kerbal's CO2. Here it stands in for LiOH canisters while it has power.
+    { "Id": "scrubber", "Title": "Scrubber", "Effect": "Scrubber", "EcPerCrew": 0.025 },
+    // "water recycler": 0.0446 EC/s for one kerbal's waste water, 85 % back as water.
+    { "Id": "waterRecycler", "Title": "Water recycler", "Effect": "WaterRecycler", "EcPerCrew": 0.0446, "Recovery": 0.85 }
+  ]
+}

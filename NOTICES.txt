@@ -1,0 +1,169 @@
+﻿NOTICES
+
+Third-party attributions and licensing for KSA Reprogrammed, both as compiled releases and as source. No Kerbal Space
+Program files and no files from KSP mods are distributed with this project: any assets derived from them are generated
+locally on your machine from your own copies or from official releases downloaded directly from their authors (both
+listed below). Gameplay values and rule tables adapted from selected mods live in this project's own files and are
+credited under "Data, lists, and rules adapted from".
+
+Forked modules modified for this project (MIT; licenses alongside them in src\, and under licenses\ in a release)
+  KSAMainMenu        (c) 2026 ghost225        https://github.com/ghost225/KSAMainMenu
+  RealAtmospheres    (c) 2026 Brimfyr         https://github.com/Brimfyr/RealAtmospheres
+
+Adapted code (MIT; full text below)
+  KSACars            Copyright (c) 2026 KSACars  https://github.com/LaurensDeV/KSACars
+      Wheel-to-pad ground contact model (src\Campaign.Ksa\Physics\Tyres.cs).
+  KSP Characters     Copyright (c) 2026 Paulo Santana  https://github.com/paulo-santana/KSA-KSP-Characters
+      Jetpack nozzle positions (src\KSAMainMenu\MenuScene.cs).
+
+Bundled fonts, unmodified, in content\Fonts (SIL Open Font License 1.1; license files alongside them)
+  Bebas Neue         (c) 2019 The Bebas Neue Project Authors    https://github.com/dharmatype/Bebas-Neue
+  Noto Sans          (c) The Noto Project Authors               https://github.com/notofonts/latin-greek-cyrillic
+
+Release only: embedded Python runtime and packages for export tools (in tools\python, unmodified except stripped files)
+  See LICENSE.txt and LICENCES.txt in that directory, and each package's dist-info license file.
+
+Release only: tools\kernels.dll (native math kernels for the exporter), written for this project from source in tools\kernels
+  Compiled with Zig (https://ziglang.org), which links small runtime helpers from Zig (MIT, (c) Zig contributors) and
+  mingw-w64 (public domain). Implemented for this project from published formulas and constants, with none of their code:
+  libnoise's Perlin, billow, ridged, and Voronoi noise, (c) Jason Bevins, LGPL-2.1   https://libnoise.sourceforge.net
+  Stefan Gustavson's simplex noise, public domain
+  Cephes arctangent polynomial coefficients, (c) Stephen L. Moshier                  https://www.netlib.org/cephes
+
+Generated locally on your machine during first-start export (not distributed here)
+  Kerbol system           Bodies, surface maps, and space music exported from your own KSP installation and rendered
+                          using KSA's native planetary system.
+  Atmospheres and oceans  Rendered by KSA using parameters from your copy of Scatterer configs, (c) Ghassen Lahmar
+                          (plugin GPL-3.0; shaders and configs CC BY-NC-ND 4.0), downloaded from its author if absent
+                          from your KSP install
+                          https://github.com/LGhassen/Scatterer
+  Clouds                  Rendered by KSA and fitted per body; or, when present in your KSP install, converted from your
+                          copy of blackrack's Volumetric Clouds for stock planets (author's terms; available free on the
+                          author's page, never downloaded automatically)
+                          https://www.patreon.com/posts/true-volumetric-139879553
+  Outer planets           Exported from your copy of Outer Planets Mod (CC BY-NC-SA 4.0) when installed
+                          https://github.com/Poodmund/Outer-Planets-Mod
+                          along with banded clouds and Tekto clouds from JOVE, (c) jonasfdb (CC BY-NC-SA 4.0),
+                          downloaded from its author   https://github.com/jonasfdb/JOVE
+  Surface detail & rocks  Exported from your copy of Parallax Continued by Gameslinx when installed (author's terms;
+                          never downloaded automatically)   https://github.com/Gameslinx/Parallax-Continued
+  Outer planet surfaces   Exported from your copy of Outer Parallax when installed (configs CC BY-NC-SA, textures All
+                          Rights Reserved; never downloaded automatically)
+                          https://github.com/jthero3/OuterParallaxContinued
+  UI skins                Extracted and laid out from your KSP installation's UI assets.
+
+Companion mods (installed separately by the user)
+  StarMap (mod loader)             MIT   https://github.com/StarMapLoader/StarMap
+  Harmony (bundled with StarMap)   MIT   https://github.com/pardeike/Harmony
+  KSP Characters (optional)        Definitions MIT, (c) 2026 Paulo Santana; Kerbal models, textures, and animations
+                                   belong to Kerbal Space Program's owners
+                                   https://github.com/paulo-santana/KSA-KSP-Characters
+  Character Manager (optional)     MIT, (c) 2026 Paulo Santana   https://github.com/paulo-santana/KSA-Character-Manager
+
+Downloaded on demand during export (not included in this mod; pinned official releases fetched directly from their
+authors and stored alongside your export only. Any mod already present in your KSP install is read from there instead,
+and any mod unchecked on the first-start screen is skipped.)
+  ReStock, ReStock+ 1.5.1          Art All Rights Reserved, except CC BY-NC 3.0 where derived from Porkjet's work;
+                                   configs MIT, (c) 2019 the ReStock team; plugin LGPL-3.0
+                                   https://github.com/PorktoberRevolution/ReStocked
+  B9 Part Switch 2.20.0            LGPL-3.0, blowfish   https://github.com/blowfishpro/B9PartSwitch
+  Community Resource Pack 112.0.1  CC BY-NC-SA 4.0, RoverDude   https://github.com/UmbraSpaceIndustries/CommunityResourcePack
+  Community Tech Tree 3.4.5        CC BY-NC-SA 4.0, Chris Adderley
+                                   https://github.com/post-kerbin-mining-corporation/CommunityTechTree
+  ZTheme 1.2.2                     GPL-3.0, zapSNH   https://github.com/zapSNH/ZTheme
+  Scatterer, JOVE                  Listed above under "Generated locally on your machine"
+  Kerbalism 3.44, Tarsier Space Technology 7.13, SCANsat 21.1   Listed below under "Data, lists, and rules adapted from"
+
+Data, lists, and rules adapted from (no upstream files are bundled; adapted values live in this project's own files;
+content\baked is included in releases only; referenced part assets are exported locally from your KSP or downloaded mod)
+  Kerbalism                  The Unlicense (public domain)   https://github.com/Kerbalism/Kerbalism
+      Gameplay figures and rules reimplemented in this mod's own code and text: time-based science and experiment rates
+      (content\campaign.json), stress rules (content\crew\stress.json), crew processes (content\crew\processes.json),
+      radiation belt geometry (tools\port_kerbol.py), part-patch capabilities (experiments, storage, antennas, habitats,
+      power), and resource distributions (content\baked\kerbalism.json; resource maps follow Kerbalism Compatibility
+      Overhaul by WiggleArms, The Unlicense).
+      Geiger counter and short antenna models are exported locally from Kerbalism itself.
+  Probes Before Crew         MIT, Copyright (c) 2019 - 2026, _Zee   https://github.com/Moonlington/ProbesBeforeCrew
+      Tech-tree part placement and costs (content\baked\tech.json), per-body science multipliers
+      (content\baked\science.json, content\campaign.json), and antenna ranges and battery capacities
+      (content\baked\kerbalism.json, content\campaign.json).
+  VAB Organizer              MIT, Copyright (c) 2024 Chris Adderley   https://github.com/post-kerbin-mining-corporation/VABOrganizer
+      Editor part subcategory names and sort order (content\baked\editor-groups.json), plus ReStock+ part groupings
+      from ReStock configs (MIT, Copyright (c) 2019 the ReStock team).
+  Contract Configurator      MIT, Copyright (c) 2015 Jeremie Rossignol (nightingale)   https://github.com/jrossignol/ContractConfigurator
+      Contract definition structure; contracts are evaluated by this mod's own implementation.
+  Tarsier Space Technology   MIT, Copyright (c) 2013 tobyb121   https://spacedock.info/mod/143
+      Telescope contract progression and payouts, rewritten in this mod's own text (content\contracts\Telescopes.json),
+      plus telescope zoom, field of view, and target visibility criteria (src\Campaign.Core\Observation\Telescope).
+      Telescope models and galaxy imagery are exported locally from the mod itself.
+  SCANsat                    BSD, (c) 2013 damny, (c) 2014 David Grandy, (c) 2014 technogeeky; altimetry and
+                             multispectral sensor models and textures All Rights Reserved, Milkshakefiend / Myles Hill;
+                             icons and color palettes under the terms in its LICENSE.txt
+                             https://github.com/KSPModStewards/SCANsat
+      Scanner altitude bands (src\Campaign.Core\Observation\Scanning.cs), map color scales
+      (src\Campaign.Ksa\Observation), and mapping science values. Full BSD license text below. Scanner part models and
+      map window artwork are exported locally from the mod itself.
+
+  For the MIT works above: Permission is hereby granted, free of charge, to any person obtaining a copy of this
+  software and associated documentation files (the "Software"), to deal in the Software without restriction,
+  including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following
+  conditions: The above copyright notice and this permission notice shall be included in all copies or substantial
+  portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+  INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+  NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+  SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+  For SCANsat:
+  Copyright (c) 2013 damny <df.ksp@erinye.com>
+  Copyright (c) 2014 David Grandy <david.grandy@gmail.com>
+  Copyright (c) 2014 technogeeky <technogeeky@gmail.com>
+
+  Redistribution and use in source and binary forms, with or without modifica-
+  tion, are permitted provided that the following conditions are met:
+
+    1.  Redistributions of source code must retain the above copyright notice,
+        this list of conditions and the following disclaimer.
+
+    2.  Redistributions in binary form must reproduce the above copyright
+        notice, this list of conditions and the following disclaimer in the
+        documentation and/or other materials provided with the distribution.
+
+    3.  The name of the author may not be used to endorse or promote products
+        derived from this software without specific prior written permission.
+
+  THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR IMPLIED
+  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MER-
+  CHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.  IN NO
+  EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPE-
+  CIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+  PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;
+  OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+  WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTH-
+  ERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
+  OF THE POSSIBILITY OF SUCH DAMAGE.
+
+Optional local import
+  Career Evolution Contract Pack by pap1723, maintained by linuxgurugamer, is licensed CC BY-NC-SA 4.0.
+  The importer converts its contract definitions locally on the player's computer from their own KSP installation.
+  https://github.com/linuxgurugamer/Contract-Pack-Career-Evolution
+  https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+Sounds (Creative Commons 0)
+  Print.wav   from "Epson TM-H6000II slip printer 0" by tt_runscript   https://freesound.org/s/818993/
+  Stamp.wav   from "es-stamp.wav" by eddies2000                          https://freesound.org/s/448474/
+
+Trademarks
+  This is an unofficial fan mod. It is not made, endorsed, or supported by the owners of Kerbal Space Program or by
+  RocketWerkz, the maker of Kitten Space Agency. Both names are trademarks of their respective owners.
+
+This project's own work
+  Covered by LICENSE.txt: play, read, and modify for personal use; do not redistribute or sell.
+
+Release only: main menu logo
+  The wordmark is a raster image typeset in Nasalization by Typodermic Fonts (https://typodermicfonts.com). Their
+  desktop license (section 2.2) permits distributing rendered images "for commercial or non-commercial purposes" without
+  bundling the font file itself (which is not included). The rocket and star artwork are not included either; they are
+  generated locally on your machine from your own Kerbal Space Program logo, which belongs to its owners. For personal
+  use only.

@@ -1,0 +1,19 @@
+<Project>
+  <!-- This machine's install paths: .local/Local.props (not published), or the KSA_PATH variable. -->
+  <Import Project="$(MSBuildThisFileDirectory).local\Local.props" Condition="Exists('$(MSBuildThisFileDirectory).local\Local.props')" />
+  <PropertyGroup>
+    <!-- The release's number, by which an update is told. -->
+    <Version>0.2.0</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Deterministic>true</Deterministic>
+    <!-- No path of the machine that built it in what is built (debug records, the file names logging notes). -->
+    <PathMap>$(MSBuildThisFileDirectory)=/ksa/</PathMap>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <KsaPath Condition="'$(KsaPath)' == ''">$(KSA_PATH)</KsaPath>
+    <LoaderPath Condition="'$(LoaderPath)' == ''">$(MSBuildThisFileDirectory).local\loader</LoaderPath>
+  </PropertyGroup>
+</Project>

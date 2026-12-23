@@ -1,0 +1,55 @@
+KSA Reprogrammed Source-Available License 1.0
+
+Copyright (c) 2026 the author of KSA Reprogrammed, published at https://github.com/KSA-Reprogrammed/core.
+All rights reserved, except as explicitly granted below. This is not an open source license.
+
+1. Scope
+   This license covers KSA Reprogrammed ("the mod"), both as compiled releases and as source code, including its code,
+   data, text, sounds, and images.
+   It does not cover third-party works. Those components are listed in NOTICES.txt alongside this file and remain under
+   their respective licenses.
+   The forked modules src/KSAMainMenu and src/RealAtmospheres (shipped in releases as KSAMainMenu.dll and
+   RealAtmospheres.dll) are licensed under the MIT license included with them, including this project's modifications.
+   However, the files from src/Shared that are compiled into those DLLs are not part of those MIT forks and remain
+   covered by this license.
+
+2. Permitted uses
+   You may:
+   - download the mod from official channels published by the author, install it, and play it on your own computers;
+   - feature the mod in screenshots, videos, and streams, whether monetized or not;
+   - read the source code, build it, and modify it for personal use;
+   - quote short excerpts of the source code for discussion or bug reports;
+   - create and share your own content files designed to be loaded by the mod (such as contracts, milestones, flags,
+     and craft files), including files based on the templates in content/examples.
+
+3. Restrictions
+   Without the author's prior written permission, you may not:
+   - redistribute, re-upload, mirror, or sell the mod or any derivative work (modified or unmodified, in whole or in
+     part), except as permitted in section 2;
+   - remove or alter this license or the accompanying notices.
+   To request permission, contact the author through the repository page listed above.
+
+4. Repository hosting and forks
+   Hosting platforms such as GitHub allow users to view public repositories and create platform forks. This license
+   neither revokes nor expands those platform terms: a fork may not be used to distribute builds, and the code may not
+   be redistributed elsewhere.
+
+5. Contributions
+   If you submit code, text, or other material to the mod, you retain ownership of your work. You confirm that you have
+   the right to submit it, and you grant the author a perpetual, royalty-free right to use, modify, and publish it with
+   the mod under this license or another license.
+
+6. Game ownership and third-party assets
+   Nothing in this license grants any rights in Kitten Space Agency or Kerbal Space Program. Building or playing the
+   mod requires your own copy of Kitten Space Agency under its maker's terms.
+   No Kerbal Space Program files are included with this mod. KSP-derived visuals are generated locally on your computer
+   from your own KSP installation, except for the Kerbals, which come from KSP Characters (a separate mod you install
+   yourself).
+
+7. No warranty
+   The mod is provided "as is", without warranty of any kind. To the fullest extent permitted by law, the author is not
+   liable for any loss or damage arising from its use.
+
+8. No affiliation
+   This is an unofficial fan mod. It is not made, endorsed, or supported by the owners of Kerbal Space Program or by
+   RocketWerkz, the maker of Kitten Space Agency. Both names are trademarks of their respective owners.

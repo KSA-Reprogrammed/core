@@ -1,0 +1,1036 @@
+// Telescope surveys. Ids, objectives, order and pay are Tarsier Space Technology's (MIT, Copyright (c) 2013 tobyb121; see NOTICES.txt); the words are this mod's own.
+{
+ "Pack": "Telescopes",
+ "Title": "Telescope surveys",
+ "Contracts": [
+  {
+   "Id": "TST_Sun",
+   "Title": "Telescope picture of Kerbol",
+   "Goal": {
+    "Type": "ReturnScience",
+    "Experiment": "TarsierSpaceTech.SpaceTelescope",
+    "Biome": "LookingAtKerbol",
+    "Title": "Bring home or transmit a telescope picture of Kerbol"
+   },
+   "Synopsis": "Point a space telescope at Kerbol and bring home or transmit the picture.",
+   "Agent": "Research",
+   "Prestige": "Significant",
+   "Advance": {
+    "Funds": 45000
+   },
+   "Reward": {
+    "Funds": 60000,
+    "Science": 100,
+    "Reputation": 100
+   },
+   "Requirements": [
+    {
+     "Type": "AnyOf",
+     "Of": [
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierSpaceTelescope"
+      },
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierAdvSpaceTelescope"
+      }
+     ]
+    }
+   ],
+   "Cancellable": false,
+   "Body": "Kerbol"
+  },
+  {
+   "Id": "TST_Kerbin",
+   "Title": "Telescope picture of Kerbin",
+   "Goal": {
+    "Type": "ReturnScience",
+    "Experiment": "TarsierSpaceTech.SpaceTelescope",
+    "Biome": "LookingAtKerbin",
+    "Title": "Bring home or transmit a telescope picture of Kerbin"
+   },
+   "Synopsis": "Point a space telescope at Kerbin and bring home or transmit the picture.",
+   "Agent": "Research",
+   "Prestige": "Trivial",
+   "Advance": {
+    "Funds": 9000
+   },
+   "Reward": {
+    "Funds": 12000,
+    "Science": 20,
+    "Reputation": 20
+   },
+   "Requirements": [
+    {
+     "Type": "AnyOf",
+     "Of": [
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierSpaceTelescope"
+      },
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierAdvSpaceTelescope"
+      }
+     ]
+    },
+    {
+     "Type": "Completed",
+     "Contract": "TST_Sun"
+    }
+   ],
+   "Cancellable": false,
+   "Body": "Kerbin"
+  },
+  {
+   "Id": "TST_Mun",
+   "Title": "Telescope picture of Mun",
+   "Goal": {
+    "Type": "ReturnScience",
+    "Experiment": "TarsierSpaceTech.SpaceTelescope",
+    "Biome": "LookingAtMun",
+    "Title": "Bring home or transmit a telescope picture of Mun"
+   },
+   "Synopsis": "Point a space telescope at Mun and bring home or transmit the picture.",
+   "Agent": "Research",
+   "Prestige": "Trivial",
+   "Advance": {
+    "Funds": 18000
+   },
+   "Reward": {
+    "Funds": 24000,
+    "Science": 40,
+    "Reputation": 40
+   },
+   "Requirements": [
+    {
+     "Type": "AnyOf",
+     "Of": [
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierSpaceTelescope"
+      },
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierAdvSpaceTelescope"
+      }
+     ]
+    },
+    {
+     "Type": "Completed",
+     "Contract": "TST_Kerbin"
+    }
+   ],
+   "Cancellable": false,
+   "Body": "Mun"
+  },
+  {
+   "Id": "TST_Minmus",
+   "Title": "Telescope picture of Minmus",
+   "Goal": {
+    "Type": "ReturnScience",
+    "Experiment": "TarsierSpaceTech.SpaceTelescope",
+    "Biome": "LookingAtMinmus",
+    "Title": "Bring home or transmit a telescope picture of Minmus"
+   },
+   "Synopsis": "Point a space telescope at Minmus and bring home or transmit the picture.",
+   "Agent": "Research",
+   "Prestige": "Trivial",
+   "Advance": {
+    "Funds": 22500
+   },
+   "Reward": {
+    "Funds": 30000,
+    "Science": 50,
+    "Reputation": 50
+   },
+   "Requirements": [
+    {
+     "Type": "AnyOf",
+     "Of": [
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierSpaceTelescope"
+      },
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierAdvSpaceTelescope"
+      }
+     ]
+    },
+    {
+     "Type": "Completed",
+     "Contract": "TST_Mun"
+    }
+   ],
+   "Cancellable": false,
+   "Body": "Minmus"
+  },
+  {
+   "Id": "TST_Duna",
+   "Title": "Telescope picture of Duna",
+   "Goal": {
+    "Type": "ReturnScience",
+    "Experiment": "TarsierSpaceTech.SpaceTelescope",
+    "Biome": "LookingAtDuna",
+    "Title": "Bring home or transmit a telescope picture of Duna"
+   },
+   "Synopsis": "Point a space telescope at Duna and bring home or transmit the picture.",
+   "Agent": "Research",
+   "Prestige": "Trivial",
+   "Advance": {
+    "Funds": 45000
+   },
+   "Reward": {
+    "Funds": 60000,
+    "Science": 100,
+    "Reputation": 100
+   },
+   "Requirements": [
+    {
+     "Type": "AnyOf",
+     "Of": [
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierSpaceTelescope"
+      },
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierAdvSpaceTelescope"
+      }
+     ]
+    },
+    {
+     "Type": "Completed",
+     "Contract": "TST_Minmus"
+    }
+   ],
+   "Cancellable": false,
+   "Body": "Duna"
+  },
+  {
+   "Id": "TST_Eve",
+   "Title": "Telescope picture of Eve",
+   "Goal": {
+    "Type": "ReturnScience",
+    "Experiment": "TarsierSpaceTech.SpaceTelescope",
+    "Biome": "LookingAtEve",
+    "Title": "Bring home or transmit a telescope picture of Eve"
+   },
+   "Synopsis": "Point a space telescope at Eve and bring home or transmit the picture.",
+   "Agent": "Research",
+   "Prestige": "Trivial",
+   "Advance": {
+    "Funds": 45000
+   },
+   "Reward": {
+    "Funds": 60000,
+    "Science": 100,
+    "Reputation": 100
+   },
+   "Requirements": [
+    {
+     "Type": "AnyOf",
+     "Of": [
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierSpaceTelescope"
+      },
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierAdvSpaceTelescope"
+      }
+     ]
+    },
+    {
+     "Type": "Completed",
+     "Contract": "TST_Duna"
+    }
+   ],
+   "Cancellable": false,
+   "Body": "Eve"
+  },
+  {
+   "Id": "TST_Moho",
+   "Title": "Telescope picture of Moho",
+   "Goal": {
+    "Type": "ReturnScience",
+    "Experiment": "TarsierSpaceTech.SpaceTelescope",
+    "Biome": "LookingAtMoho",
+    "Title": "Bring home or transmit a telescope picture of Moho"
+   },
+   "Synopsis": "Point a space telescope at Moho and bring home or transmit the picture.",
+   "Agent": "Research",
+   "Prestige": "Trivial",
+   "Advance": {
+    "Funds": 63000
+   },
+   "Reward": {
+    "Funds": 84000,
+    "Science": 140,
+    "Reputation": 140
+   },
+   "Requirements": [
+    {
+     "Type": "AnyOf",
+     "Of": [
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierSpaceTelescope"
+      },
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierAdvSpaceTelescope"
+      }
+     ]
+    },
+    {
+     "Type": "Completed",
+     "Contract": "TST_Eve"
+    }
+   ],
+   "Cancellable": false,
+   "Body": "Moho"
+  },
+  {
+   "Id": "TST_Jool",
+   "Title": "Telescope picture of Jool",
+   "Goal": {
+    "Type": "ReturnScience",
+    "Experiment": "TarsierSpaceTech.SpaceTelescope",
+    "Biome": "LookingAtJool",
+    "Title": "Bring home or transmit a telescope picture of Jool"
+   },
+   "Synopsis": "Point a space telescope at Jool and bring home or transmit the picture.",
+   "Agent": "Research",
+   "Prestige": "Exceptional",
+   "Advance": {
+    "Funds": 81000
+   },
+   "Reward": {
+    "Funds": 108000,
+    "Science": 180,
+    "Reputation": 180
+   },
+   "Requirements": [
+    {
+     "Type": "AnyOf",
+     "Of": [
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierSpaceTelescope"
+      },
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierAdvSpaceTelescope"
+      }
+     ]
+    },
+    {
+     "Type": "Completed",
+     "Contract": "TST_Moho"
+    }
+   ],
+   "Cancellable": false,
+   "Body": "Jool"
+  },
+  {
+   "Id": "TST_Dres",
+   "Title": "Telescope picture of Dres",
+   "Goal": {
+    "Type": "ReturnScience",
+    "Experiment": "TarsierSpaceTech.SpaceTelescope",
+    "Biome": "LookingAtDres",
+    "Title": "Bring home or transmit a telescope picture of Dres"
+   },
+   "Synopsis": "Point a space telescope at Dres and bring home or transmit the picture.",
+   "Agent": "Research",
+   "Prestige": "Exceptional",
+   "Advance": {
+    "Funds": 81000
+   },
+   "Reward": {
+    "Funds": 108000,
+    "Science": 180,
+    "Reputation": 180
+   },
+   "Requirements": [
+    {
+     "Type": "AnyOf",
+     "Of": [
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierSpaceTelescope"
+      },
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierAdvSpaceTelescope"
+      }
+     ]
+    },
+    {
+     "Type": "Completed",
+     "Contract": "TST_Jool"
+    }
+   ],
+   "Cancellable": false,
+   "Body": "Dres"
+  },
+  {
+   "Id": "TST_Eeloo",
+   "Title": "Telescope picture of Eeloo",
+   "Goal": {
+    "Type": "ReturnScience",
+    "Experiment": "TarsierSpaceTech.SpaceTelescope",
+    "Biome": "LookingAtEeloo",
+    "Title": "Bring home or transmit a telescope picture of Eeloo"
+   },
+   "Synopsis": "Point a space telescope at Eeloo and bring home or transmit the picture.",
+   "Agent": "Research",
+   "Prestige": "Exceptional",
+   "Advance": {
+    "Funds": 108000
+   },
+   "Reward": {
+    "Funds": 144000,
+    "Science": 240,
+    "Reputation": 240
+   },
+   "Requirements": [
+    {
+     "Type": "AnyOf",
+     "Of": [
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierSpaceTelescope"
+      },
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierAdvSpaceTelescope"
+      }
+     ]
+    },
+    {
+     "Type": "Completed",
+     "Contract": "TST_Dres"
+    }
+   ],
+   "Cancellable": false,
+   "Body": "Eeloo"
+  },
+  {
+   "Id": "TST_Ike",
+   "Title": "Telescope picture of Ike",
+   "Goal": {
+    "Type": "ReturnScience",
+    "Experiment": "TarsierSpaceTech.SpaceTelescope",
+    "Biome": "LookingAtIke",
+    "Title": "Bring home or transmit a telescope picture of Ike"
+   },
+   "Synopsis": "Point a space telescope at Ike and bring home or transmit the picture.",
+   "Agent": "Research",
+   "Prestige": "Trivial",
+   "Advance": {
+    "Funds": 45000
+   },
+   "Reward": {
+    "Funds": 60000,
+    "Science": 100,
+    "Reputation": 100
+   },
+   "Requirements": [
+    {
+     "Type": "AnyOf",
+     "Of": [
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierSpaceTelescope"
+      },
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierAdvSpaceTelescope"
+      }
+     ]
+    },
+    {
+     "Type": "Completed",
+     "Contract": "TST_Eeloo"
+    }
+   ],
+   "Cancellable": false,
+   "Body": "Ike"
+  },
+  {
+   "Id": "TST_Laythe",
+   "Title": "Telescope picture of Laythe",
+   "Goal": {
+    "Type": "ReturnScience",
+    "Experiment": "TarsierSpaceTech.SpaceTelescope",
+    "Biome": "LookingAtLaythe",
+    "Title": "Bring home or transmit a telescope picture of Laythe"
+   },
+   "Synopsis": "Point a space telescope at Laythe and bring home or transmit the picture.",
+   "Agent": "Research",
+   "Prestige": "Exceptional",
+   "Advance": {
+    "Funds": 108000
+   },
+   "Reward": {
+    "Funds": 144000,
+    "Science": 240,
+    "Reputation": 240
+   },
+   "Requirements": [
+    {
+     "Type": "AnyOf",
+     "Of": [
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierSpaceTelescope"
+      },
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierAdvSpaceTelescope"
+      }
+     ]
+    },
+    {
+     "Type": "Completed",
+     "Contract": "TST_Ike"
+    }
+   ],
+   "Cancellable": false,
+   "Body": "Laythe"
+  },
+  {
+   "Id": "TST_Gilly",
+   "Title": "Telescope picture of Gilly",
+   "Goal": {
+    "Type": "ReturnScience",
+    "Experiment": "TarsierSpaceTech.SpaceTelescope",
+    "Biome": "LookingAtGilly",
+    "Title": "Bring home or transmit a telescope picture of Gilly"
+   },
+   "Synopsis": "Point a space telescope at Gilly and bring home or transmit the picture.",
+   "Agent": "Research",
+   "Prestige": "Trivial",
+   "Advance": {
+    "Funds": 54000
+   },
+   "Reward": {
+    "Funds": 72000,
+    "Science": 120,
+    "Reputation": 120
+   },
+   "Requirements": [
+    {
+     "Type": "AnyOf",
+     "Of": [
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierSpaceTelescope"
+      },
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierAdvSpaceTelescope"
+      }
+     ]
+    },
+    {
+     "Type": "Completed",
+     "Contract": "TST_Laythe"
+    }
+   ],
+   "Cancellable": false,
+   "Body": "Gilly"
+  },
+  {
+   "Id": "TST_Tylo",
+   "Title": "Telescope picture of Tylo",
+   "Goal": {
+    "Type": "ReturnScience",
+    "Experiment": "TarsierSpaceTech.SpaceTelescope",
+    "Biome": "LookingAtTylo",
+    "Title": "Bring home or transmit a telescope picture of Tylo"
+   },
+   "Synopsis": "Point a space telescope at Tylo and bring home or transmit the picture.",
+   "Agent": "Research",
+   "Prestige": "Exceptional",
+   "Advance": {
+    "Funds": 108000
+   },
+   "Reward": {
+    "Funds": 144000,
+    "Science": 240,
+    "Reputation": 240
+   },
+   "Requirements": [
+    {
+     "Type": "AnyOf",
+     "Of": [
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierSpaceTelescope"
+      },
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierAdvSpaceTelescope"
+      }
+     ]
+    },
+    {
+     "Type": "Completed",
+     "Contract": "TST_Gilly"
+    }
+   ],
+   "Cancellable": false,
+   "Body": "Tylo"
+  },
+  {
+   "Id": "TST_Vall",
+   "Title": "Telescope picture of Vall",
+   "Goal": {
+    "Type": "ReturnScience",
+    "Experiment": "TarsierSpaceTech.SpaceTelescope",
+    "Biome": "LookingAtVall",
+    "Title": "Bring home or transmit a telescope picture of Vall"
+   },
+   "Synopsis": "Point a space telescope at Vall and bring home or transmit the picture.",
+   "Agent": "Research",
+   "Prestige": "Exceptional",
+   "Advance": {
+    "Funds": 108000
+   },
+   "Reward": {
+    "Funds": 144000,
+    "Science": 240,
+    "Reputation": 240
+   },
+   "Requirements": [
+    {
+     "Type": "AnyOf",
+     "Of": [
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierSpaceTelescope"
+      },
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierAdvSpaceTelescope"
+      }
+     ]
+    },
+    {
+     "Type": "Completed",
+     "Contract": "TST_Tylo"
+    }
+   ],
+   "Cancellable": false,
+   "Body": "Vall"
+  },
+  {
+   "Id": "TST_Bop",
+   "Title": "Telescope picture of Bop",
+   "Goal": {
+    "Type": "ReturnScience",
+    "Experiment": "TarsierSpaceTech.SpaceTelescope",
+    "Biome": "LookingAtBop",
+    "Title": "Bring home or transmit a telescope picture of Bop"
+   },
+   "Synopsis": "Point a space telescope at Bop and bring home or transmit the picture.",
+   "Agent": "Research",
+   "Prestige": "Exceptional",
+   "Advance": {
+    "Funds": 108000
+   },
+   "Reward": {
+    "Funds": 144000,
+    "Science": 240,
+    "Reputation": 240
+   },
+   "Requirements": [
+    {
+     "Type": "AnyOf",
+     "Of": [
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierSpaceTelescope"
+      },
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierAdvSpaceTelescope"
+      }
+     ]
+    },
+    {
+     "Type": "Completed",
+     "Contract": "TST_Vall"
+    }
+   ],
+   "Cancellable": false,
+   "Body": "Bop"
+  },
+  {
+   "Id": "TST_Pol",
+   "Title": "Telescope picture of Pol",
+   "Goal": {
+    "Type": "ReturnScience",
+    "Experiment": "TarsierSpaceTech.SpaceTelescope",
+    "Biome": "LookingAtPol",
+    "Title": "Bring home or transmit a telescope picture of Pol"
+   },
+   "Synopsis": "Point a space telescope at Pol and bring home or transmit the picture.",
+   "Agent": "Research",
+   "Prestige": "Exceptional",
+   "Advance": {
+    "Funds": 108000
+   },
+   "Reward": {
+    "Funds": 144000,
+    "Science": 240,
+    "Reputation": 240
+   },
+   "Requirements": [
+    {
+     "Type": "AnyOf",
+     "Of": [
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierSpaceTelescope"
+      },
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierAdvSpaceTelescope"
+      }
+     ]
+    },
+    {
+     "Type": "Completed",
+     "Contract": "TST_Bop"
+    }
+   ],
+   "Cancellable": false,
+   "Body": "Pol"
+  },
+  {
+   "Id": "TST_Galaxy1",
+   "Title": "Telescope picture of galaxy 1",
+   "Goal": {
+    "Type": "ReturnScience",
+    "Experiment": "TarsierSpaceTech.SpaceTelescope",
+    "Biome": "LookingAtGalaxy1",
+    "Title": "Bring home or transmit a telescope picture of galaxy 1"
+   },
+   "Synopsis": "Point a space telescope at galaxy 1 and bring home or transmit the picture.",
+   "Agent": "Research",
+   "Prestige": "Exceptional",
+   "Advance": {
+    "Funds": 13500
+   },
+   "Reward": {
+    "Funds": 18000,
+    "Science": 30,
+    "Reputation": 30
+   },
+   "Requirements": [
+    {
+     "Type": "PartUnlocked",
+     "Part": "Ksp_tarsierAdvSpaceTelescope"
+    },
+    {
+     "Type": "Completed",
+     "Contract": "TST_Pol"
+    }
+   ],
+   "Cancellable": false
+  },
+  {
+   "Id": "TST_Galaxy2",
+   "Title": "Telescope picture of galaxy 2",
+   "Goal": {
+    "Type": "ReturnScience",
+    "Experiment": "TarsierSpaceTech.SpaceTelescope",
+    "Biome": "LookingAtGalaxy2",
+    "Title": "Bring home or transmit a telescope picture of galaxy 2"
+   },
+   "Synopsis": "Point a space telescope at galaxy 2 and bring home or transmit the picture.",
+   "Agent": "Research",
+   "Prestige": "Exceptional",
+   "Advance": {
+    "Funds": 13500
+   },
+   "Reward": {
+    "Funds": 18000,
+    "Science": 30,
+    "Reputation": 30
+   },
+   "Requirements": [
+    {
+     "Type": "AnyOf",
+     "Of": [
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierSpaceTelescope"
+      },
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierAdvSpaceTelescope"
+      }
+     ]
+    },
+    {
+     "Type": "Completed",
+     "Contract": "TST_Galaxy1"
+    }
+   ],
+   "Cancellable": false
+  },
+  {
+   "Id": "TST_Galaxy3",
+   "Title": "Telescope picture of galaxy 3",
+   "Goal": {
+    "Type": "ReturnScience",
+    "Experiment": "TarsierSpaceTech.SpaceTelescope",
+    "Biome": "LookingAtGalaxy3",
+    "Title": "Bring home or transmit a telescope picture of galaxy 3"
+   },
+   "Synopsis": "Point a space telescope at galaxy 3 and bring home or transmit the picture.",
+   "Agent": "Research",
+   "Prestige": "Exceptional",
+   "Advance": {
+    "Funds": 13500
+   },
+   "Reward": {
+    "Funds": 18000,
+    "Science": 30,
+    "Reputation": 30
+   },
+   "Requirements": [
+    {
+     "Type": "AnyOf",
+     "Of": [
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierSpaceTelescope"
+      },
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierAdvSpaceTelescope"
+      }
+     ]
+    },
+    {
+     "Type": "Completed",
+     "Contract": "TST_Galaxy2"
+    }
+   ],
+   "Cancellable": false
+  },
+  {
+   "Id": "TST_Galaxy4",
+   "Title": "Telescope picture of galaxy 4",
+   "Goal": {
+    "Type": "ReturnScience",
+    "Experiment": "TarsierSpaceTech.SpaceTelescope",
+    "Biome": "LookingAtGalaxy4",
+    "Title": "Bring home or transmit a telescope picture of galaxy 4"
+   },
+   "Synopsis": "Point a space telescope at galaxy 4 and bring home or transmit the picture.",
+   "Agent": "Research",
+   "Prestige": "Exceptional",
+   "Advance": {
+    "Funds": 13500
+   },
+   "Reward": {
+    "Funds": 18000,
+    "Science": 30,
+    "Reputation": 30
+   },
+   "Requirements": [
+    {
+     "Type": "AnyOf",
+     "Of": [
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierSpaceTelescope"
+      },
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierAdvSpaceTelescope"
+      }
+     ]
+    },
+    {
+     "Type": "Completed",
+     "Contract": "TST_Galaxy3"
+    }
+   ],
+   "Cancellable": false
+  },
+  {
+   "Id": "TST_Galaxy5",
+   "Title": "Telescope picture of galaxy 5",
+   "Goal": {
+    "Type": "ReturnScience",
+    "Experiment": "TarsierSpaceTech.SpaceTelescope",
+    "Biome": "LookingAtGalaxy5",
+    "Title": "Bring home or transmit a telescope picture of galaxy 5"
+   },
+   "Synopsis": "Point a space telescope at galaxy 5 and bring home or transmit the picture.",
+   "Agent": "Research",
+   "Prestige": "Exceptional",
+   "Advance": {
+    "Funds": 13500
+   },
+   "Reward": {
+    "Funds": 18000,
+    "Science": 30,
+    "Reputation": 30
+   },
+   "Requirements": [
+    {
+     "Type": "AnyOf",
+     "Of": [
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierSpaceTelescope"
+      },
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierAdvSpaceTelescope"
+      }
+     ]
+    },
+    {
+     "Type": "Completed",
+     "Contract": "TST_Galaxy4"
+    }
+   ],
+   "Cancellable": false
+  },
+  {
+   "Id": "TST_Galaxy6",
+   "Title": "Telescope picture of galaxy 6",
+   "Goal": {
+    "Type": "ReturnScience",
+    "Experiment": "TarsierSpaceTech.SpaceTelescope",
+    "Biome": "LookingAtGalaxy6",
+    "Title": "Bring home or transmit a telescope picture of galaxy 6"
+   },
+   "Synopsis": "Point a space telescope at galaxy 6 and bring home or transmit the picture.",
+   "Agent": "Research",
+   "Prestige": "Exceptional",
+   "Advance": {
+    "Funds": 13500
+   },
+   "Reward": {
+    "Funds": 18000,
+    "Science": 30,
+    "Reputation": 30
+   },
+   "Requirements": [
+    {
+     "Type": "AnyOf",
+     "Of": [
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierSpaceTelescope"
+      },
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierAdvSpaceTelescope"
+      }
+     ]
+    },
+    {
+     "Type": "Completed",
+     "Contract": "TST_Galaxy5"
+    }
+   ],
+   "Cancellable": false
+  },
+  {
+   "Id": "TST_Galaxy7",
+   "Title": "Telescope picture of galaxy 7",
+   "Goal": {
+    "Type": "ReturnScience",
+    "Experiment": "TarsierSpaceTech.SpaceTelescope",
+    "Biome": "LookingAtGalaxy7",
+    "Title": "Bring home or transmit a telescope picture of galaxy 7"
+   },
+   "Synopsis": "Point a space telescope at galaxy 7 and bring home or transmit the picture.",
+   "Agent": "Research",
+   "Prestige": "Exceptional",
+   "Advance": {
+    "Funds": 13500
+   },
+   "Reward": {
+    "Funds": 18000,
+    "Science": 30,
+    "Reputation": 30
+   },
+   "Requirements": [
+    {
+     "Type": "AnyOf",
+     "Of": [
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierSpaceTelescope"
+      },
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierAdvSpaceTelescope"
+      }
+     ]
+    },
+    {
+     "Type": "Completed",
+     "Contract": "TST_Galaxy6"
+    }
+   ],
+   "Cancellable": false
+  },
+  {
+   "Id": "TST_Galaxy8",
+   "Title": "Telescope picture of galaxy 8",
+   "Goal": {
+    "Type": "ReturnScience",
+    "Experiment": "TarsierSpaceTech.SpaceTelescope",
+    "Biome": "LookingAtGalaxy8",
+    "Title": "Bring home or transmit a telescope picture of galaxy 8"
+   },
+   "Synopsis": "Point a space telescope at galaxy 8 and bring home or transmit the picture.",
+   "Agent": "Research",
+   "Prestige": "Exceptional",
+   "Advance": {
+    "Funds": 13500
+   },
+   "Reward": {
+    "Funds": 18000,
+    "Science": 30,
+    "Reputation": 30
+   },
+   "Requirements": [
+    {
+     "Type": "AnyOf",
+     "Of": [
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierSpaceTelescope"
+      },
+      {
+       "Type": "PartUnlocked",
+       "Part": "Ksp_tarsierAdvSpaceTelescope"
+      }
+     ]
+    },
+    {
+     "Type": "Completed",
+     "Contract": "TST_Galaxy7"
+    }
+   ],
+   "Cancellable": false
+  }
+ ]
+}

@@ -1,0 +1,683 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<!-- The mod's own parts: science and antennas. -->
+<Assets>
+  <EditorTagDef Id="Science" />
+
+  <!-- Sensors. Thermometer: a small box with a probe. -->
+  <Part Id="KsaScience_Thermometer" DisplayName="Hull Thermometer">
+    <SubParts>
+      <SubPart Key="S1" Ref="CorePropulsionB_Subpart_RCSSetACoverSmallC">
+        <Transform>
+          <Position Z="-0.0497" />
+          <Scale X="0.5" Y="0.5" Z="0.5" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="S2" Ref="CoreStructuralA_Subpart_TrussBracingStrutA">
+        <Transform>
+          <Position Z="-0.1697" />
+          <Rotation Y="1.5708" />
+          <Scale X="0.2705" Y="0.2705" Z="0.2705" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="S3" Ref="CoreServiceModuleA_Subpart_BaySocketConnectorA">
+        <Transform>
+          <Position Z="-0.2497" />
+          <Scale X="0.5" Y="0.5" Z="0.5" />
+        </Transform>
+      </SubPart>
+    </SubParts>
+    <Connectors>
+      <Connector Key="Base">
+        <Transform>
+          <Rotation Y="-1.5708" />
+          <Scale X="0.5" Y="0.5" Z="0.5" />
+        </Transform>
+        <Flags>ToSurface</Flags>
+      </Connector>
+    </Connectors>
+    <InertMasses>
+      <SolidCuboidMass>
+        <Mass Kg="5" />
+        <LengthX M="0.0686" />
+        <LengthY M="0.0991" />
+        <LengthZ M="0.2598" />
+      </SolidCuboidMass>
+    </InertMasses>
+    <EditorTags>
+      <EditorTag Ref="Science" />
+    </EditorTags>
+    <Components>
+      <Collider Key="Collider1">
+        <Colliders>
+          <Box Key="BoxCollider1">
+            <LocationAsmb X="0" Y="0" Z="-0.1299" />
+            <Collider2Asmb X="0" Y="0" Z="0" />
+            <LengthX M="0.0686" />
+            <LengthY M="0.0991" />
+            <LengthZ M="0.2598" />
+          </Box>
+        </Colliders>
+      </Collider>
+    </Components>
+  </Part>
+
+  <!-- Geiger counter: a counting tube on two saddles. -->
+  <Part Id="KsaScience_GeigerCounter" DisplayName="Radiation Counter">
+    <SubParts>
+      <SubPart Key="S1" Ref="CoreStructuralA_Subpart_TubeA">
+        <Transform>
+          <Position Z="-0.0448" />
+          <Scale X="0.35" Y="0.35" Z="0.35" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="S2" Ref="CoreStructuralA_Subpart_LugA">
+        <Transform>
+          <Position X="0.1" Z="-0.0248" />
+          <Scale X="0.35" Y="0.35" Z="0.35" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="S3" Ref="CoreStructuralA_Subpart_LugA">
+        <Transform>
+          <Position X="-0.1" Z="-0.0248" />
+          <Scale X="0.35" Y="0.35" Z="0.35" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="S4" Ref="CoreElectricalA_Subpart_PlugSocketA">
+        <Transform>
+          <Position X="0.155" Z="-0.0448" />
+          <Scale X="0.6" Y="0.6" Z="0.6" />
+        </Transform>
+      </SubPart>
+    </SubParts>
+    <Connectors>
+      <Connector Key="Base">
+        <Transform>
+          <Rotation Y="-1.5708" />
+          <Scale X="0.5" Y="0.5" Z="0.5" />
+        </Transform>
+        <Flags>ToSurface</Flags>
+      </Connector>
+    </Connectors>
+    <InertMasses>
+      <SolidCuboidMass>
+        <Mass Kg="5" />
+        <LengthX M="0.3153" />
+        <LengthY M="0.0575" />
+        <LengthZ M="0.0735" />
+      </SolidCuboidMass>
+    </InertMasses>
+    <EditorTags>
+      <EditorTag Ref="Science" />
+    </EditorTags>
+    <Components>
+      <Collider Key="Collider1">
+        <Colliders>
+          <Box Key="BoxCollider1">
+            <LocationAsmb X="0.0082" Y="0" Z="-0.0368" />
+            <Collider2Asmb X="0" Y="0" Z="0" />
+            <LengthX M="0.3153" />
+            <LengthY M="0.0575" />
+            <LengthZ M="0.0735" />
+          </Box>
+        </Colliders>
+      </Collider>
+    </Components>
+  </Part>
+
+  <!-- Barometer: a box with a round pressure port and its bezel. -->
+  <Part Id="KsaScience_Barometer" DisplayName="Pressure Gauge">
+    <SubParts>
+      <SubPart Key="S1" Ref="CoreStructuralA_Subpart_MountA">
+        <Transform>
+          <Position Z="-0.0693" />
+          <Scale X="0.5" Y="0.5" Z="0.5" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="S2" Ref="CoreFuelTankB_Subpart_BayTankBRingA">
+        <Transform>
+          <Position Z="-0.1243" />
+          <Rotation Y="1.5708" />
+          <Scale X="0.3" Y="0.3" Z="0.3" />
+        </Transform>
+      </SubPart>
+    </SubParts>
+    <Connectors>
+      <Connector Key="Base">
+        <Transform>
+          <Rotation Y="-1.5708" />
+          <Scale X="0.5" Y="0.5" Z="0.5" />
+        </Transform>
+        <Flags>ToSurface</Flags>
+      </Connector>
+    </Connectors>
+    <InertMasses>
+      <SolidCuboidMass>
+        <Mass Kg="5" />
+        <LengthX M="0.1245" />
+        <LengthY M="0.1114" />
+        <LengthZ M="0.1386" />
+      </SolidCuboidMass>
+    </InertMasses>
+    <EditorTags>
+      <EditorTag Ref="Science" />
+    </EditorTags>
+    <Components>
+      <Collider Key="Collider1">
+        <Colliders>
+          <Box Key="BoxCollider1">
+            <LocationAsmb X="0" Y="0" Z="-0.0693" />
+            <Collider2Asmb X="0" Y="0" Z="0" />
+            <LengthX M="0.1245" />
+            <LengthY M="0.1114" />
+            <LengthZ M="0.1386" />
+          </Box>
+        </Colliders>
+      </Collider>
+    </Components>
+  </Part>
+
+  <!-- Seismometer: a low dome on a footed ring. -->
+  <Part Id="KsaScience_Seismometer" DisplayName="Seismic Sensor">
+    <SubParts>
+      <SubPart Key="S1" Ref="CoreStructuralA_Subpart_TrussCircleA">
+        <Transform>
+          <Position Z="-0.0102" />
+          <Rotation Y="1.5708" />
+          <Scale X="0.45" Y="0.45" Z="0.45" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="S2" Ref="CoreCommandB_Subpart_SmallLanderTankA">
+        <Transform>
+          <Position Z="-0.0442" />
+          <Rotation X="3.1416" />
+          <Scale X="0.55" Y="0.55" Z="0.55" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="S3" Ref="CoreElectricalA_Subpart_PlugSocketA">
+        <Transform>
+          <Position Z="-0.0912" />
+          <Rotation Y="1.5708" />
+          <Scale X="0.6" Y="0.6" Z="0.6" />
+        </Transform>
+      </SubPart>
+    </SubParts>
+    <Connectors>
+      <Connector Key="Base">
+        <Transform>
+          <Rotation Y="-1.5708" />
+          <Scale X="0.5" Y="0.5" Z="0.5" />
+        </Transform>
+        <Flags>ToSurface</Flags>
+      </Connector>
+    </Connectors>
+    <InertMasses>
+      <SolidCuboidMass>
+        <Mass Kg="5" />
+        <LengthX M="0.236" />
+        <LengthY M="0.236" />
+        <LengthZ M="0.1021" />
+      </SolidCuboidMass>
+    </InertMasses>
+    <EditorTags>
+      <EditorTag Ref="Science" />
+    </EditorTags>
+    <Components>
+      <Collider Key="Collider1">
+        <Colliders>
+          <Box Key="BoxCollider1">
+            <LocationAsmb X="0" Y="0" Z="-0.051" />
+            <Collider2Asmb X="0" Y="0" Z="0" />
+            <LengthX M="0.236" />
+            <LengthY M="0.236" />
+            <LengthZ M="0.1021" />
+          </Box>
+        </Colliders>
+      </Collider>
+    </Components>
+  </Part>
+
+  <!-- Gravimeter: a sphere in a ring on a pedestal. -->
+  <Part Id="KsaScience_Gravimeter" DisplayName="Gravity Gradiometer">
+    <SubParts>
+      <SubPart Key="S1" Ref="CoreFuelTankB_Subpart_BayTankBDomeA">
+        <Transform>
+          <Position X="0.0662" Z="-0.143" />
+          <Scale X="0.55" Y="0.55" Z="0.55" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="S2" Ref="CoreFuelTankB_Subpart_BayTankBDomeA">
+        <Transform>
+          <Position X="-0.0662" Z="-0.143" />
+          <Rotation Z="3.1416" />
+          <Scale X="0.55" Y="0.55" Z="0.55" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="S3" Ref="CoreFuelTankB_Subpart_BayTankBRingA">
+        <Transform>
+          <Position Z="-0.143" />
+          <Scale X="0.6" Y="0.6" Z="0.6" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="S4" Ref="CorePropulsionB_Subpart_RCSSetABaseSmallA">
+        <Transform>
+          <Position Z="-0.0479" />
+          <Scale X="0.5" Y="0.5" Z="0.5" />
+        </Transform>
+      </SubPart>
+    </SubParts>
+    <Connectors>
+      <Connector Key="Base">
+        <Transform>
+          <Rotation Y="-1.5708" />
+          <Scale X="0.5" Y="0.5" Z="0.5" />
+        </Transform>
+        <Flags>ToSurface</Flags>
+      </Connector>
+    </Connectors>
+    <InertMasses>
+      <SolidCuboidMass>
+        <Mass Kg="5" />
+        <LengthX M="0.2647" />
+        <LengthY M="0.2228" />
+        <LengthZ M="0.2544" />
+      </SolidCuboidMass>
+    </InertMasses>
+    <EditorTags>
+      <EditorTag Ref="Science" />
+    </EditorTags>
+    <Components>
+      <Collider Key="Collider1">
+        <Colliders>
+          <Box Key="BoxCollider1">
+            <LocationAsmb X="0" Y="0" Z="-0.1272" />
+            <Collider2Asmb X="0" Y="0" Z="0" />
+            <LengthX M="0.2647" />
+            <LengthY M="0.2228" />
+            <LengthZ M="0.2544" />
+          </Box>
+        </Colliders>
+      </Collider>
+    </Components>
+  </Part>
+
+  <!-- Goo canister: a closed tank lying along the hull. -->
+  <Part Id="KsaScience_GooCanister" DisplayName="Fluid Sample Canister">
+    <SubParts>
+      <SubPart Key="S1" Ref="CoreFuelTankB_Subpart_BayTankBIntertankA">
+        <Transform>
+          <Position Z="-0.1159" />
+          <Scale X="0.6" Y="0.6" Z="0.6" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="S2" Ref="CoreFuelTankB_Subpart_BayTankBDomeA">
+        <Transform>
+          <Position X="0.2067" Z="-0.1159" />
+          <Scale X="0.6" Y="0.6" Z="0.6" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="S3" Ref="CoreFuelTankB_Subpart_BayTankBDomeA">
+        <Transform>
+          <Position X="-0.2067" Z="-0.1159" />
+          <Rotation Z="3.1416" />
+          <Scale X="0.6" Y="0.6" Z="0.6" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="S4" Ref="CoreFuelTankB_Subpart_BayTankBRingA">
+        <Transform>
+          <Position X="0.0807" Z="-0.1159" />
+          <Scale X="0.624" Y="0.624" Z="0.624" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="S5" Ref="CoreFuelTankB_Subpart_BayTankBRingA">
+        <Transform>
+          <Position X="-0.0807" Z="-0.1159" />
+          <Scale X="0.624" Y="0.624" Z="0.624" />
+        </Transform>
+      </SubPart>
+    </SubParts>
+    <Connectors>
+      <Connector Key="Base">
+        <Transform>
+          <Rotation Y="-1.5708" />
+          <Scale X="0.5" Y="0.5" Z="0.5" />
+        </Transform>
+        <Flags>ToSurface</Flags>
+      </Connector>
+    </Connectors>
+    <InertMasses>
+      <SolidCuboidMass>
+        <Mass Kg="50" />
+        <LengthX M="0.5577" />
+        <LengthY M="0.2317" />
+        <LengthZ M="0.2317" />
+      </SolidCuboidMass>
+    </InertMasses>
+    <EditorTags>
+      <EditorTag Ref="Science" />
+    </EditorTags>
+    <Components>
+      <Collider Key="Collider1">
+        <Colliders>
+          <Box Key="BoxCollider1">
+            <LocationAsmb X="0" Y="0" Z="-0.1159" />
+            <Collider2Asmb X="0" Y="0" Z="0" />
+            <LengthX M="0.5577" />
+            <LengthY M="0.2317" />
+            <LengthZ M="0.2317" />
+          </Box>
+        </Colliders>
+      </Collider>
+    </Components>
+  </Part>
+
+  <!-- Inline, 1 m: a structural ring with the experiment's machinery inside. -->
+  <Part Id="KsaScience_MaterialsBay" Parent="CoreFairingA_Prefab_SRB1WForwardSkirtA" DisplayName="Materials Lab Bay">
+    <SubParts Modify="Extend">
+      <SubPart Key="S1" Ref="CoreElectricalA_Subpart_FuelcellA">
+        <Transform>
+        </Transform>
+      </SubPart>
+    </SubParts>
+    <InertMasses>
+      <SolidCuboidMass>
+        <Mass Kg="200" />
+        <LengthX M="0.516" />
+        <LengthY M="1" />
+        <LengthZ M="1" />
+      </SolidCuboidMass>
+    </InertMasses>
+    <EditorTags>
+      <EditorTag Ref="Science" />
+    </EditorTags>
+  </Part>
+
+  <!-- Antennas. The short whip. -->
+  <Part Id="KsaScience_Antenna8" DisplayName="Short Whip Antenna">
+    <SubParts>
+      <SubPart Key="S1" Ref="CoreServiceModuleA_Subpart_BaySocketConnectorA">
+        <Transform>
+          <Position Z="-0.0242" />
+          <Scale X="1.2" Y="1.2" Z="1.2" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="S2" Ref="CoreStructuralA_Subpart_TrussBracingStrutA">
+        <Transform>
+          <Position Z="-0.2102" />
+          <Rotation Y="1.5708" />
+          <Scale X="0.5918" Y="0.5918" Z="0.5918" />
+        </Transform>
+      </SubPart>
+    </SubParts>
+    <Connectors>
+      <Connector Key="Base">
+        <Transform>
+          <Rotation Y="-1.5708" />
+          <Scale X="0.5" Y="0.5" Z="0.5" />
+        </Transform>
+        <Flags>ToSurface</Flags>
+      </Connector>
+    </Connectors>
+    <InertMasses>
+      <SolidCuboidMass>
+        <Mass Kg="2" />
+        <LengthX M="0.1055" />
+        <LengthY M="0.1054" />
+        <LengthZ M="0.3852" />
+      </SolidCuboidMass>
+    </InertMasses>
+    <EditorTags>
+      <EditorTag Ref="Science" />
+    </EditorTags>
+    <Components>
+      <Antenna>
+        <RangePower Km="250" />
+      </Antenna>
+      <Collider Key="Collider1">
+        <Colliders>
+          <Box Key="BoxCollider1">
+            <LocationAsmb X="0" Y="0" Z="-0.1926" />
+            <Collider2Asmb X="0" Y="0" Z="0" />
+            <LengthX M="0.1055" />
+            <LengthY M="0.1054" />
+            <LengthZ M="0.3852" />
+          </Box>
+        </Colliders>
+      </Collider>
+    </Components>
+  </Part>
+
+  <!-- The long whip: a mast with two crossed elements. -->
+  <Part Id="KsaScience_Antenna16" DisplayName="Long Whip Antenna">
+    <SubParts>
+      <SubPart Key="S1" Ref="CoreServiceModuleA_Subpart_BaySocketConnectorA">
+        <Transform>
+          <Position Z="-0.0323" />
+          <Scale X="1.6" Y="1.6" Z="1.6" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="S2" Ref="CoreStructuralA_Subpart_TrussStrutB">
+        <Transform>
+          <Position Z="-0.3923" />
+          <Rotation Y="1.5708" />
+          <Scale X="0.735" Y="0.735" Z="0.735" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="S3" Ref="CoreStructuralA_Subpart_TrussCrossbarA">
+        <Transform>
+          <Position Z="-0.5623" />
+          <Scale X="0.453" Y="0.453" Z="0.453" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="S4" Ref="CoreStructuralA_Subpart_TrussCrossbarA">
+        <Transform>
+          <Position Z="-0.6623" />
+          <Rotation Z="1.5708" />
+          <Scale X="0.3397" Y="0.3397" Z="0.3397" />
+        </Transform>
+      </SubPart>
+    </SubParts>
+    <Connectors>
+      <Connector Key="Base">
+        <Transform>
+          <Rotation Y="-1.5708" />
+          <Scale X="0.5" Y="0.5" Z="0.5" />
+        </Transform>
+        <Flags>ToSurface</Flags>
+      </Connector>
+    </Connectors>
+    <InertMasses>
+      <SolidCuboidMass>
+        <Mass Kg="5" />
+        <LengthX M="0.24" />
+        <LengthY M="0.18" />
+        <LengthZ M="0.7423" />
+      </SolidCuboidMass>
+    </InertMasses>
+    <EditorTags>
+      <EditorTag Ref="Science" />
+    </EditorTags>
+    <Components>
+      <Antenna>
+        <RangePower Km="500" />
+      </Antenna>
+      <Collider Key="Collider1">
+        <Colliders>
+          <Box Key="BoxCollider1">
+            <LocationAsmb X="0" Y="0" Z="-0.3711" />
+            <Collider2Asmb X="0" Y="0" Z="0" />
+            <LengthX M="0.24" />
+            <LengthY M="0.18" />
+            <LengthZ M="0.7423" />
+          </Box>
+        </Colliders>
+      </Collider>
+    </Components>
+  </Part>
+
+  <!-- The folding dish: a small dish with a central feed. -->
+  <Part Id="KsaScience_AntennaHG5" DisplayName="Folding Dish Antenna">
+    <SubParts>
+      <SubPart Key="S1" Ref="CoreCommandB_Subpart_SmallLanderTankA">
+        <Transform>
+          <Position Z="-0.1677" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="S2" Ref="CoreCommandB_Subpart_SmallLanderTankA">
+        <Transform>
+          <Position Z="-0.1325" />
+          <Rotation X="3.1416" />
+          <Scale X="0.3" Y="0.3" Z="0.3" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="S3" Ref="CoreStructuralA_Subpart_LugA">
+        <Transform>
+          <Position Z="-0.0496" />
+          <Scale X="0.7" Y="0.7" Z="0.7" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="S4" Ref="CoreFuelTankB_Subpart_BayTankBRingA">
+        <Transform>
+          <Position Z="-0.2257" />
+          <Rotation Y="1.5708" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="S5" Ref="CoreStructuralA_Subpart_TrussBracingStrutA">
+        <Transform>
+          <Position Z="-0.2157" />
+          <Rotation Y="1.5708" />
+          <Scale X="0.3044" Y="0.3044" Z="0.3044" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="S6" Ref="CoreServiceModuleA_Subpart_BaySocketConnectorA">
+        <Transform>
+          <Position Z="-0.3057" />
+          <Scale X="0.8" Y="0.8" Z="0.8" />
+        </Transform>
+      </SubPart>
+    </SubParts>
+    <Connectors>
+      <Connector Key="Base">
+        <Transform>
+          <Rotation Y="-1.5708" />
+          <Scale X="0.5" Y="0.5" Z="0.5" />
+        </Transform>
+        <Flags>ToSurface</Flags>
+      </Connector>
+    </Connectors>
+    <InertMasses>
+      <SolidCuboidMass>
+        <Mass Kg="70" />
+        <LengthX M="0.3745" />
+        <LengthY M="0.3745" />
+        <LengthZ M="0.3219" />
+      </SolidCuboidMass>
+    </InertMasses>
+    <EditorTags>
+      <EditorTag Ref="Science" />
+    </EditorTags>
+    <Components>
+      <Antenna>
+        <RangePower Km="20000" />
+      </Antenna>
+      <Collider Key="Collider1">
+        <Colliders>
+          <Box Key="BoxCollider1">
+            <LocationAsmb X="0" Y="0" Z="-0.1609" />
+            <Collider2Asmb X="0" Y="0" Z="0" />
+            <LengthX M="0.3745" />
+            <LengthY M="0.3745" />
+            <LengthZ M="0.3219" />
+          </Box>
+        </Colliders>
+      </Collider>
+    </Components>
+  </Part>
+
+  <!-- DTS-M1: a larger dish; the feed hangs from two struts. -->
+  <Part Id="KsaScience_AntennaDTSM1" DisplayName="Medium Dish Antenna">
+    <SubParts>
+      <SubPart Key="S1" Ref="CoreCommandB_Subpart_SmallLanderTankA">
+        <Transform>
+          <Position Z="-0.3726" />
+          <Scale X="2.2" Y="2.2" Z="2.2" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="S2" Ref="CoreCommandB_Subpart_SmallLanderTankA">
+        <Transform>
+          <Position Z="-0.2953" />
+          <Rotation X="3.1416" />
+          <Scale X="0.66" Y="0.66" Z="0.66" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="S3" Ref="CoreStructuralA_Subpart_MountA">
+        <Transform>
+          <Position Z="-0.1108" />
+          <Scale X="0.8" Y="0.8" Z="0.8" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="S4" Ref="CoreStructuralA_Subpart_TrussCircleA">
+        <Transform>
+          <Position Z="-0.5293" />
+          <Rotation Y="1.5708" />
+          <Scale X="1.6" Y="1.6" Z="1.6" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="S5" Ref="CoreStructuralA_Subpart_TrussStrutA">
+        <Transform>
+          <Position X="0.195" Z="-0.6743" />
+          <Rotation Y="2.5536" />
+          <Scale X="1.0566" Y="1.0566" Z="1.0566" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="S6" Ref="CoreStructuralA_Subpart_TrussStrutA">
+        <Transform>
+          <Position X="-0.195" Z="-0.6743" />
+          <Rotation Y="0.588" />
+          <Scale X="1.0566" Y="1.0566" Z="1.0566" />
+        </Transform>
+      </SubPart>
+      <SubPart Key="S7" Ref="CoreServiceModuleA_Subpart_BaySocketConnectorA">
+        <Transform>
+          <Position Z="-0.8043" />
+          <Scale X="2" Y="2" Z="2" />
+        </Transform>
+      </SubPart>
+    </SubParts>
+    <Connectors>
+      <Connector Key="Base">
+        <Transform>
+          <Rotation Y="-1.5708" />
+          <Scale X="0.5" Y="0.5" Z="0.5" />
+        </Transform>
+        <Flags>ToSurface</Flags>
+      </Connector>
+    </Connectors>
+    <InertMasses>
+      <SolidCuboidMass>
+        <Mass Kg="50" />
+        <LengthX M="0.8391" />
+        <LengthY M="0.8391" />
+        <LengthZ M="0.8447" />
+      </SolidCuboidMass>
+    </InertMasses>
+    <EditorTags>
+      <EditorTag Ref="Science" />
+    </EditorTags>
+    <Components>
+      <Antenna>
+        <RangePower Km="2000000" />
+      </Antenna>
+      <Collider Key="Collider1">
+        <Colliders>
+          <Box Key="BoxCollider1">
+            <LocationAsmb X="0" Y="0" Z="-0.4224" />
+            <Collider2Asmb X="0" Y="0" Z="0" />
+            <LengthX M="0.8391" />
+            <LengthY M="0.8391" />
+            <LengthZ M="0.8447" />
+          </Box>
+        </Colliders>
+      </Collider>
+    </Components>
+  </Part>
+</Assets>

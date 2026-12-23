@@ -1,0 +1,264 @@
+[
+ {
+  "Id": "start",
+  "Title": "Groundwork",
+  "ScienceCost": 0.0,
+  "Prerequisites": [],
+  "AnyPrerequisite": false
+ },
+ {
+  "Id": "basicRocketry",
+  "Title": "First Rockets",
+  "ScienceCost": 6.0,
+  "Prerequisites": [
+   "start"
+  ],
+  "AnyPrerequisite": false
+ },
+ {
+  "Id": "engineering101",
+  "Title": "Workshop",
+  "ScienceCost": 6.0,
+  "Prerequisites": [
+   "start"
+  ],
+  "AnyPrerequisite": false
+ },
+ {
+  "Id": "stability",
+  "Title": "Steady Flight",
+  "ScienceCost": 15.0,
+  "Prerequisites": [
+   "basicRocketry"
+  ],
+  "AnyPrerequisite": false
+ },
+ {
+  "Id": "generalRocketry",
+  "Title": "Stronger Boosters",
+  "ScienceCost": 15.0,
+  "Prerequisites": [
+   "basicRocketry"
+  ],
+  "AnyPrerequisite": false
+ },
+ {
+  "Id": "survivability",
+  "Title": "Keeping Alive",
+  "ScienceCost": 15.0,
+  "Prerequisites": [
+   "engineering101"
+  ],
+  "AnyPrerequisite": false
+ },
+ {
+  "Id": "generalConstruction",
+  "Title": "Struts and Panels",
+  "ScienceCost": 15.0,
+  "Prerequisites": [
+   "engineering101"
+  ],
+  "AnyPrerequisite": false
+ },
+ {
+  "Id": "flightControl",
+  "Title": "Attitude Thrusters",
+  "ScienceCost": 36.0,
+  "Prerequisites": [
+   "stability"
+  ],
+  "AnyPrerequisite": false
+ },
+ {
+  "Id": "advRocketry",
+  "Title": "Medium Lift",
+  "ScienceCost": 36.0,
+  "Prerequisites": [
+   "generalRocketry"
+  ],
+  "AnyPrerequisite": false
+ },
+ {
+  "Id": "basicScience",
+  "Title": "Science Kits",
+  "ScienceCost": 36.0,
+  "Prerequisites": [
+   "survivability"
+  ],
+  "AnyPrerequisite": false
+ },
+ {
+  "Id": "electrics",
+  "Title": "Power Storage",
+  "ScienceCost": 36.0,
+  "Prerequisites": [
+   "survivability"
+  ],
+  "AnyPrerequisite": false
+ },
+ {
+  "Id": "enhancedSurvivability",
+  "Title": "Crew Safety",
+  "ScienceCost": 36.0,
+  "Prerequisites": [
+   "survivability"
+  ],
+  "AnyPrerequisite": false
+ },
+ {
+  "Id": "advConstruction",
+  "Title": "Trusses and Modules",
+  "ScienceCost": 36.0,
+  "Prerequisites": [
+   "generalConstruction"
+  ],
+  "AnyPrerequisite": false
+ },
+ {
+  "Id": "advFlightControl",
+  "Title": "Reaction Control",
+  "ScienceCost": 85.0,
+  "Prerequisites": [
+   "flightControl"
+  ],
+  "AnyPrerequisite": false
+ },
+ {
+  "Id": "heavyRocketry",
+  "Title": "Heavy Lift",
+  "ScienceCost": 85.0,
+  "Prerequisites": [
+   "advRocketry"
+  ],
+  "AnyPrerequisite": false
+ },
+ {
+  "Id": "fuelSystems",
+  "Title": "Fuel Transfer",
+  "ScienceCost": 85.0,
+  "Prerequisites": [
+   "advRocketry"
+  ],
+  "AnyPrerequisite": false
+ },
+ {
+  "Id": "landing",
+  "Title": "Touchdown",
+  "ScienceCost": 85.0,
+  "Prerequisites": [
+   "basicScience"
+  ],
+  "AnyPrerequisite": false
+ },
+ {
+  "Id": "electronics",
+  "Title": "Instrument Electronics",
+  "ScienceCost": 85.0,
+  "Prerequisites": [
+   "basicScience"
+  ],
+  "AnyPrerequisite": false
+ },
+ {
+  "Id": "advElectrics",
+  "Title": "Chemical Power",
+  "ScienceCost": 85.0,
+  "Prerequisites": [
+   "electrics"
+  ],
+  "AnyPrerequisite": false
+ },
+ {
+  "Id": "simpleCommandModules",
+  "Title": "Crew Capsules",
+  "ScienceCost": 85.0,
+  "Prerequisites": [
+   "enhancedSurvivability"
+  ],
+  "AnyPrerequisite": false
+ },
+ {
+  "Id": "specializedConstruction",
+  "Title": "Docking",
+  "ScienceCost": 85.0,
+  "Prerequisites": [
+   "advConstruction"
+  ],
+  "AnyPrerequisite": false
+ },
+ {
+  "Id": "heavierRocketry",
+  "Title": "Super Heavy Lift",
+  "ScienceCost": 200.0,
+  "Prerequisites": [
+   "heavyRocketry"
+  ],
+  "AnyPrerequisite": false
+ },
+ {
+  "Id": "specializedControl",
+  "Title": "Precision Control",
+  "ScienceCost": 200.0,
+  "Prerequisites": [
+   "advFlightControl"
+  ],
+  "AnyPrerequisite": false
+ },
+ {
+  "Id": "shortTermHabitation",
+  "Title": "Short Stays",
+  "ScienceCost": 200.0,
+  "Prerequisites": [
+   "simpleCommandModules",
+   "advConstruction"
+  ],
+  "AnyPrerequisite": false
+ },
+ {
+  "Id": "largeVolumeContainment",
+  "Title": "Bulk Tanks",
+  "ScienceCost": 450.0,
+  "Prerequisites": [
+   "heavierRocketry",
+   "fuelSystems"
+  ],
+  "AnyPrerequisite": false
+ },
+ {
+  "Id": "longTermHabitation",
+  "Title": "Long Stays",
+  "ScienceCost": 450.0,
+  "Prerequisites": [
+   "shortTermHabitation"
+  ],
+  "AnyPrerequisite": false
+ },
+ {
+  "Id": "fusionRockets",
+  "Title": "Fusion Drives",
+  "ScienceCost": 1000.0,
+  "Prerequisites": [
+   "heavierRocketry",
+   "advElectrics"
+  ],
+  "AnyPrerequisite": false
+ },
+ {
+  "Id": "exoticFuelStorage",
+  "Title": "Exotic Containment",
+  "ScienceCost": 2200.0,
+  "Prerequisites": [
+   "fusionRockets"
+  ],
+  "AnyPrerequisite": false
+ },
+ {
+  "Id": "antimatterPower",
+  "Title": "Antimatter",
+  "ScienceCost": 4800.0,
+  "Prerequisites": [
+   "exoticFuelStorage"
+  ],
+  "AnyPrerequisite": false
+ }
+]

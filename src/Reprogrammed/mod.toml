@@ -1,0 +1,6 @@
+name = "KSA Reprogrammed"
+description = "A Kerbal Space Program career in Kitten Space Agency: its parts, planets and space center made from your own copy, with science, crew, contracts and colonies."
+assets = []  # they are in the folder the mod points the game to (src/Reprogrammed/Entry.cs)
+
+[StarMap]
+EntryAssembly = "KSA-Reprogrammed"

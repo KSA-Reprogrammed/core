@@ -1,0 +1,56 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- This repository's own paths (Directory.Build.props), and upstream's own warning level. -->
+    <KsaDir Condition="'$(KsaDir)' == ''">$(KsaPath)</KsaDir>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <RestorePackagesWithLockFile>false</RestorePackagesWithLockFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The loader this repository tests with, not packages: no download, and the versions the game runs with. -->
+    <Reference Include="0Harmony" HintPath="$(LoaderPath)\0Harmony.dll" Private="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="KSA"><HintPath>$(KsaDir)/KSA.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Brutal.Numerics"><HintPath>$(KsaDir)/Brutal.Numerics.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Brutal.Logging"><HintPath>$(KsaDir)/Brutal.Logging.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Brutal.Strings"><HintPath>$(KsaDir)/Brutal.Strings.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Brutal.ImGui"><HintPath>$(KsaDir)/Brutal.ImGui.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Brutal.ImGui.Abstractions"><HintPath>$(KsaDir)/Brutal.ImGui.Abstractions.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Brutal.Glfw"><HintPath>$(KsaDir)/Brutal.Glfw.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Brutal.Vulkan"><HintPath>$(KsaDir)/Brutal.Vulkan.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Brutal.Vulkan.Abstractions"><HintPath>$(KsaDir)/Brutal.Vulkan.Abstractions.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Brutal.Vulkan.Vma"><HintPath>$(KsaDir)/Brutal.Vulkan.Vma.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Brutal.Texture"><HintPath>$(KsaDir)/Brutal.Texture.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Brutal.Texture.Abstractions"><HintPath>$(KsaDir)/Brutal.Texture.Abstractions.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Brutal.Stb"><HintPath>$(KsaDir)/Brutal.Stb.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Brutal.Core"><HintPath>$(KsaDir)/Brutal.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Brutal.Memory"><HintPath>$(KsaDir)/Brutal.Memory.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Brutal.Render.Common"><HintPath>$(KsaDir)/Brutal.Render.Common.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Planet.Core"><HintPath>$(KsaDir)/Planet.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Planet.Render.Core"><HintPath>$(KsaDir)/Planet.Render.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="BepuPhysics"><HintPath>$(KsaDir)/BepuPhysics.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="BepuUtilities"><HintPath>$(KsaDir)/BepuUtilities.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="CommunityToolkit.HighPerformance"><HintPath>$(KsaDir)/CommunityToolkit.HighPerformance.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+
+  <ItemGroup>
+    <!-- Fork: the in-game tests, a mod of their own that no release has. -->
+    <InternalsVisibleTo Include="KSA-Reprogrammed-InGame" />
+    <Using Include="KsaShared" />
+    <Compile Include="../Shared/FlagModel.cs" Link="Shared/FlagModel.cs" />
+    <Compile Include="../Shared/ModFolders.cs" Link="Shared/ModFolders.cs" />
+    <Compile Include="../Shared/Exporter.cs" Link="Shared/Exporter.cs" />
+    <Compile Include="../Shared/ImageTexture.cs" Link="Shared/ImageTexture.cs" />
+    <Compile Include="../Shared/TessellationBudget.cs" Link="Shared/TessellationBudget.cs" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <EmbeddedResource Include="../../content/milestones.default.json" LogicalName="Campaign.Core.Milestones.Default.json" />
+  </ItemGroup>
+</Project>

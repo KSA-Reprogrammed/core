@@ -1,0 +1,66 @@
+{
+  // Contracts made up as the career goes, after stock KSP's: base pay and deadlines are those of its
+  // Contracts.cfg (a day is 21600 s), multiplied as KSP does: by 1, 1.25 or 1.5 for the prestige and by the
+  // body's weight under "Destinations". Each generator can be
+  // taken out or have its figures changed here; delete this file and no contract is generated at all.
+  // Surveys, rescue and tourism, extraction, and visits to minor bodies are outside this pack.
+  "Pack": "Stock",
+  "Title": "Agency contracts",
+  "Offers": { "Most": 6, "EverySeconds": 21600, "StandsSeconds": 86400 },
+  // What pay and time allowed are multiplied by for each body: KSP's own figure (the body's recovery value, which its
+  // contracts scale by). The Kerbol system's and the Outer Planets Mod's are read from the player's install
+  // (tools/port_kerbol.py makes a pack of them, Kerbol.json); the real solar system takes its counterparts' figures.
+  // A body not listed counts as its science multiplier.
+  "Destinations": {
+    "Sol": 4, "Mercury": 7, "Venus": 5, "Earth": 1, "Luna": 2, "Mars": 5, "Phobos": 5, "Deimos": 5,
+    "Jupiter": 6, "Io": 8, "Europa": 8, "Ganymede": 8, "Callisto": 8,
+    "Saturn": 7, "Titan": 8, "Uranus": 8, "Neptune": 10, "Triton": 11, "Pluto": 12, "Charon": 12
+  },
+  // The four contracts a new career starts with, as stock KSP has them (its exploration contracts' first
+  // milestones: all four on offer at once, none can be declined or failed, none has a deadline). The wording is this
+  // mod's own. The pay follows KSP's formula with its Contracts.cfg figures (funds 80000, science 8, reputation 16):
+  // per milestone, ceil(figure x 0.8 x score / 2), the score being 0.1 for a first launch, 0.2 for science at home,
+  // 0.8 for space, 1 for orbit at home; the objective pays that times the prestige (1, 1.25, 1.5), the contract 35%
+  // of it in advance and 65% times the prestige at the end. Each goes away once what it asks for was done without it.
+  "Contracts": [
+    { "Id": "StockFirstLaunch", "Title": "Launch a first vessel", "Synopsis": "Get a vessel off the ground.",
+      "Agent": "Exploration", "Prestige": "Trivial", "Body": "@home", "Cancellable": false, "Declinable": false,
+      "Goal": { "Type": "Milestone", "Kind": "FirstLaunch", "Body": "@home", "Reward": { "Funds": 3200, "Science": 1, "Reputation": 1 } },
+      "Advance": { "Funds": 1120 }, "Reward": { "Funds": 2080, "Science": 1, "Reputation": 1 },
+      "Requirements": [ { "Type": "MilestoneDone", "Kind": "FirstLaunch", "Body": "@home", "Invert": true } ] },
+    { "Id": "StockFirstScience", "Title": "Gather science at home", "Synopsis": "Bring back or send home any science from the home planet.",
+      "Agent": "Exploration", "Prestige": "Trivial", "Body": "@home", "Cancellable": false, "Declinable": false,
+      "Goal": { "Type": "Milestone", "Kind": "Science", "Body": "@home", "Reward": { "Funds": 6400, "Science": 1, "Reputation": 2 } },
+      "Advance": { "Funds": 2240 }, "Reward": { "Funds": 4160, "Science": 1, "Reputation": 2 },
+      "Requirements": [ { "Type": "MilestoneDone", "Kind": "Science", "Body": "@home", "Invert": true } ] },
+    { "Id": "StockFirstSpace", "Title": "Leave the atmosphere", "Synopsis": "Fly a vessel above the atmosphere of the home planet.",
+      "Agent": "Exploration", "Prestige": "Significant", "Body": "@home", "Cancellable": false, "Declinable": false,
+      "Goal": { "Type": "Milestone", "Kind": "ReachSpace", "Body": "@home", "Reward": { "Funds": 32000, "Science": 4, "Reputation": 8 } },
+      "Advance": { "Funds": 8960 }, "Reward": { "Funds": 20800, "Science": 4, "Reputation": 8 },
+      "Requirements": [ { "Type": "MilestoneDone", "Kind": "ReachSpace", "Body": "@home", "Invert": true } ] },
+    { "Id": "StockFirstOrbit", "Title": "Orbit the home planet", "Synopsis": "Put a vessel in orbit round the home planet.",
+      "Agent": "Exploration", "Prestige": "Exceptional", "Body": "@home", "Cancellable": false, "Declinable": false,
+      "Goal": { "Type": "Milestone", "Kind": "Orbit", "Body": "@home", "Reward": { "Funds": 48000, "Science": 6, "Reputation": 10 } },
+      "Advance": { "Funds": 11200 }, "Reward": { "Funds": 31200, "Science": 6, "Reputation": 10 },
+      "Requirements": [ { "Type": "MilestoneDone", "Kind": "Orbit", "Body": "@home", "Invert": true } ] }
+  ],
+  "Generators": [
+    { "Type": "Exploration", "Agent": "Exploration", "Weight": 1 },
+    { "Type": "Satellite", "Agent": "Satellites", "Weight": 3,
+      "Advance": { "Funds": 16000 }, "Reward": { "Funds": 41000, "Reputation": 10 }, "Failure": { "Reputation": 5 },
+      "DeadlineSeconds": 46008000,
+      "Requirements": [ { "Type": "Done", "Feat": "Orbit", "Body": "@home" } ] },
+    { "Type": "Science", "Agent": "Research", "Weight": 3,
+      "Advance": { "Funds": 9000 }, "Reward": { "Funds": 22000, "Science": 3, "Reputation": 6 }, "Failure": { "Reputation": 3 },
+      "DeadlineSeconds": 46008000,
+      "Requirements": [ { "Type": "Done", "Feat": "Space", "Body": "@home" } ] },
+    { "Type": "Flag", "Agent": "Flag Planting", "Weight": 2,
+      "Advance": { "Funds": 23000 }, "Reward": { "Funds": 58000, "Reputation": 14 }, "Failure": { "Reputation": 7 },
+      "DeadlineSeconds": 46008000,
+      "Requirements": [ { "Type": "Done", "Feat": "Landing" } ] },
+    { "Type": "GrandTour", "Agent": "Exploration", "Weight": 1,
+      "Advance": { "Funds": 10000 }, "Reward": { "Funds": 58000, "Reputation": 16 }, "Failure": { "Reputation": 8 },
+      "DeadlineSeconds": 64411200,
+      "Requirements": [ { "Type": "Done", "Feat": "Flyby" } ] }
+  ]
+}

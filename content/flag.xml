@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The planted flag, in play (src/Campaign.Ksa/Flags/Flags.cs) and in the menu's film: this mod's own, or
+     KSP's own once exported (tools/port_ksp_flag.py). -->
+<Assets>
+    <File Id="KsaReprogrammed.Meshes.Flag" Path="flag.glb"/>
+    <GltfFile Id="KsaReprogrammedFlag">
+        <Source Ref="KsaReprogrammed.Meshes.Flag"/>
+        <AllowEmbedded>true</AllowEmbedded>
+    </GltfFile>
+</Assets>

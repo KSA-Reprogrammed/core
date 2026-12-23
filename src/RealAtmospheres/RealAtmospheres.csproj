@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- This project's fork of Brimfyr's Real Atmospheres (UPSTREAM.md): game and loader by path (Directory.Build.props),
+       no packages. -->
+  <PropertyGroup>
+    <AssemblyName>RealAtmospheres</AssemblyName>
+    <RootNamespace>RealAtmospheres</RootNamespace>
+    <Version>1.1.0.1</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="tools/**" />
+    <Using Include="KsaShared" />
+    <Compile Include="../Shared/ModFolders.cs" Link="Shared/ModFolders.cs" />
+    <Reference Include="KSA" HintPath="$(KsaPath)\KSA.dll" Private="false" />
+    <Reference Include="Brutal.Numerics" HintPath="$(KsaPath)\Brutal.Numerics.dll" Private="false" />
+    <Reference Include="Planet.Render.Core" HintPath="$(KsaPath)\Planet.Render.Core.dll" Private="false" />
+    <Reference Include="Brutal.Vulkan" HintPath="$(KsaPath)\Brutal.Vulkan.dll" Private="false" />
+    <Reference Include="Brutal.Vulkan.Abstractions" HintPath="$(KsaPath)\Brutal.Vulkan.Abstractions.dll" Private="false" />
+    <Reference Include="Brutal.ShaderC" HintPath="$(KsaPath)\Brutal.ShaderC.dll" Private="false" />
+    <Reference Include="0Harmony" HintPath="$(LoaderPath)\0Harmony.dll" Private="false" />
+  </ItemGroup>
+</Project>

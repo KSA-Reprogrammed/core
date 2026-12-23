@@ -1,0 +1,1455 @@
+{
+ "HomeBody": "Earth",
+ "Economy": {
+  "StartingFunds": 25000,
+  "Facilities": [
+   {
+    "Id": "vab",
+    "Title": "Vehicle Assembly Building",
+    "UpgradeCosts": [
+     112000,
+     422000
+    ],
+    "Limit": "PartCount",
+    "Limits": [
+     30,
+     255
+    ]
+   },
+   {
+    "Id": "sph",
+    "Title": "Spaceplane Hangar",
+    "UpgradeCosts": [
+     112000,
+     422000
+    ],
+    "Limit": "PartCount",
+    "Limits": [
+     30,
+     255
+    ]
+   },
+   {
+    "Id": "launchpad",
+    "Title": "Launch Pad",
+    "UpgradeCosts": [
+     25000,
+     141000
+    ],
+    "Limit": "LaunchMassTonnes",
+    "Limits": [
+     18,
+     140
+    ]
+   },
+   {
+    "Id": "runway",
+    "Title": "Runway",
+    "UpgradeCosts": [
+     37000,
+     141000
+    ],
+    "Limit": "LaunchMassTonnes",
+    "Limits": [
+     18,
+     140
+    ]
+   },
+   {
+    "Id": "rnd",
+    "Title": "Research and Development",
+    "UpgradeCosts": [
+     225000,
+     845000
+    ],
+    "Limit": "NodeScienceCost",
+    "Limits": [
+     100,
+     500
+    ]
+   },
+   {
+    "Id": "tracking",
+    "Title": "Tracking Station",
+    "UpgradeCosts": [
+     75000,
+     281000
+    ],
+    "Limit": "PatchesAhead",
+    "Limits": [
+     0,
+     2
+    ]
+   },
+   {
+    "Id": "mission",
+    "Title": "Mission Control",
+    "UpgradeCosts": [
+     37000,
+     141000
+    ],
+    "Limit": "ActiveContracts",
+    "Limits": [
+     2,
+     7
+    ]
+   },
+   {
+    "Id": "astronaut",
+    "Title": "Astronaut Complex",
+    "UpgradeCosts": [
+     37000,
+     141000
+    ],
+    "Limit": "ActiveCrew",
+    "Limits": [
+     5,
+     12
+    ]
+   },
+   {
+    "Id": "admin",
+    "Title": "Administration",
+    "UpgradeCosts": [
+     75000,
+     281000
+    ],
+    "Limit": "ActiveStrategies",
+    "Limits": [
+     1,
+     3,
+     5
+    ]
+   }
+  ]
+ },
+ "JoulesPerEc": 100,
+ "Link": {
+  "HomeAntennaPower": 2000000000,
+  "RangeScale": 32,
+  "SignalExponent": 6,
+  "ActiveEcFactor": 1.5,
+  "IdleEcFactor": 0.04,
+  "HomeAntennaPowers": [
+   2000000000,
+   50000000000,
+   250000000000
+  ],
+  "HomeStation": true
+ },
+ "Bodies": [
+  {
+   "Id": "*",
+   "Landed": 4,
+   "Splashed": 4,
+   "FlyingLow": 3,
+   "FlyingHigh": 3,
+   "SpaceLow": 3,
+   "SpaceHigh": 3
+  },
+  {
+   "Id": "Sol",
+   "Landed": 2.5,
+   "Splashed": 2.5,
+   "FlyingLow": 2.5,
+   "FlyingHigh": 2.5,
+   "SpaceLow": 6,
+   "SpaceHigh": 2.5,
+   "Star": true
+  },
+  {
+   "Id": "Earth",
+   "Landed": 0.8,
+   "Splashed": 0.8,
+   "FlyingLow": 0.8,
+   "FlyingHigh": 0.8,
+   "SpaceLow": 1.5,
+   "SpaceHigh": 1.5,
+   "FlyingHighAltitude": 18000,
+   "SpaceHighAltitude": 2000000
+  },
+  {
+   "Id": "Luna",
+   "Landed": 3,
+   "Splashed": 3,
+   "FlyingLow": 2,
+   "FlyingHigh": 2,
+   "SpaceLow": 2,
+   "SpaceHigh": 2,
+   "SpaceHighAltitude": 500000
+  },
+  {
+   "Id": "Mercury",
+   "Landed": 5,
+   "Splashed": 5,
+   "FlyingLow": 4,
+   "FlyingHigh": 4,
+   "SpaceLow": 4,
+   "SpaceHigh": 4
+  },
+  {
+   "Id": "Venus",
+   "Landed": 4,
+   "Splashed": 4,
+   "FlyingLow": 3,
+   "FlyingHigh": 3,
+   "SpaceLow": 3,
+   "SpaceHigh": 3
+  },
+  {
+   "Id": "Mars",
+   "Landed": 4,
+   "Splashed": 4,
+   "FlyingLow": 3,
+   "FlyingHigh": 3,
+   "SpaceLow": 3,
+   "SpaceHigh": 3
+  },
+  {
+   "Id": "Phobos",
+   "Landed": 4,
+   "Splashed": 4,
+   "FlyingLow": 3,
+   "FlyingHigh": 3,
+   "SpaceLow": 3,
+   "SpaceHigh": 3
+  },
+  {
+   "Id": "Deimos",
+   "Landed": 4,
+   "Splashed": 4,
+   "FlyingLow": 3,
+   "FlyingHigh": 3,
+   "SpaceLow": 3,
+   "SpaceHigh": 3
+  },
+  {
+   "Id": "Jupiter",
+   "Landed": 5,
+   "Splashed": 5,
+   "FlyingLow": 5,
+   "FlyingHigh": 5,
+   "SpaceLow": 3.5,
+   "SpaceHigh": 3.5
+  },
+  {
+   "Id": "Io",
+   "Landed": 5,
+   "Splashed": 5,
+   "FlyingLow": 4,
+   "FlyingHigh": 4,
+   "SpaceLow": 4,
+   "SpaceHigh": 4
+  },
+  {
+   "Id": "Europa",
+   "Landed": 5,
+   "Splashed": 5,
+   "FlyingLow": 4,
+   "FlyingHigh": 4,
+   "SpaceLow": 4,
+   "SpaceHigh": 4
+  },
+  {
+   "Id": "Ganymede",
+   "Landed": 5,
+   "Splashed": 5,
+   "FlyingLow": 4,
+   "FlyingHigh": 4,
+   "SpaceLow": 4,
+   "SpaceHigh": 4
+  },
+  {
+   "Id": "Callisto",
+   "Landed": 5,
+   "Splashed": 5,
+   "FlyingLow": 4,
+   "FlyingHigh": 4,
+   "SpaceLow": 4,
+   "SpaceHigh": 4
+  },
+  {
+   "Id": "Saturn",
+   "Landed": 5.5,
+   "Splashed": 5.5,
+   "FlyingLow": 5.5,
+   "FlyingHigh": 5.5,
+   "SpaceLow": 4,
+   "SpaceHigh": 4
+  },
+  {
+   "Id": "Titan",
+   "Landed": 6,
+   "Splashed": 6,
+   "FlyingLow": 5,
+   "FlyingHigh": 5,
+   "SpaceLow": 5,
+   "SpaceHigh": 5
+  },
+  {
+   "Id": "Uranus",
+   "Landed": 6,
+   "Splashed": 6,
+   "FlyingLow": 6,
+   "FlyingHigh": 6,
+   "SpaceLow": 4.5,
+   "SpaceHigh": 4.5
+  },
+  {
+   "Id": "Neptune",
+   "Landed": 6.5,
+   "Splashed": 6.5,
+   "FlyingLow": 6.5,
+   "FlyingHigh": 6.5,
+   "SpaceLow": 5,
+   "SpaceHigh": 5
+  },
+  {
+   "Id": "Triton",
+   "Landed": 6.5,
+   "Splashed": 6.5,
+   "FlyingLow": 5.5,
+   "FlyingHigh": 5.5,
+   "SpaceLow": 5.5,
+   "SpaceHigh": 5.5
+  },
+  {
+   "Id": "Pluto",
+   "Landed": 6,
+   "Splashed": 6,
+   "FlyingLow": 5,
+   "FlyingHigh": 5,
+   "SpaceLow": 5,
+   "SpaceHigh": 5
+  },
+  {
+   "Id": "Charon",
+   "Landed": 6,
+   "Splashed": 6,
+   "FlyingLow": 5,
+   "FlyingHigh": 5,
+   "SpaceLow": 5,
+   "SpaceHigh": 5
+  }
+ ],
+ "Homes": [
+  {
+   "Body": "Earth",
+   "RangeScale": 32
+  },
+  {
+   "Body": "Kerbin",
+   "RangeScale": 1
+  }
+ ],
+ "Experiments": [
+  {
+   "Id": "kerbalism_TELEMETRY",
+   "Title": "Flight Telemetry",
+   "ScienceValue": 2,
+   "DataMb": 0.75,
+   "DurationSeconds": 30,
+   "EcPerSecond": 0.052,
+   "Situations": [
+    "SrfLanded@Biomes",
+    "SrfSplashed@Biomes",
+    "FlyingLow@Biomes",
+    "FlyingHigh@Biomes",
+    "InSpaceLow",
+    "InSpaceHigh"
+   ]
+  },
+  {
+   "Id": "kerbalism_LITE",
+   "Title": "Sunlight Readings",
+   "ScienceValue": 2,
+   "DataMb": 0.25,
+   "DurationSeconds": 10,
+   "EcPerSecond": 0.03,
+   "Situations": [
+    "InSpaceLow",
+    "InSpaceHigh"
+   ]
+  },
+  {
+   "Id": "kerbalism_MITE",
+   "Title": "Ionosphere Magnetic Survey",
+   "ScienceValue": 3,
+   "DataMb": 3.26,
+   "DurationSeconds": 755,
+   "EcPerSecond": 0.085,
+   "Situations": [
+    "InSpaceLow@Biomes",
+    "InSpaceHigh"
+   ],
+   "Bodies": "Atmospheric",
+   "MinInclination": 70,
+   "MaxInclination": 120
+  },
+  {
+   "Id": "kerbalism_SITE",
+   "Title": "Orbital Dust Count",
+   "ScienceValue": 5,
+   "DataMb": 12.4,
+   "DurationSeconds": 3645,
+   "EcPerSecond": 0.15,
+   "Situations": [
+    "InSpaceLow",
+    "InSpaceHigh@Biomes"
+   ],
+   "Bodies": "NotStar"
+  },
+  {
+   "Id": "SCANsatAltimetryLoRes",
+   "Title": "Low resolution altimetry map",
+   "ScienceValue": 10,
+   "DataMb": 150,
+   "DurationSeconds": 1,
+   "EcPerSecond": 1,
+   "Situations": [
+    "InSpaceHigh"
+   ]
+  },
+  {
+   "Id": "SCANsatAltimetryHiRes",
+   "Title": "High resolution altimetry map",
+   "ScienceValue": 20,
+   "DataMb": 400,
+   "DurationSeconds": 1,
+   "EcPerSecond": 1,
+   "Situations": [
+    "InSpaceHigh"
+   ]
+  },
+  {
+   "Id": "SCANsatBiomeAnomaly",
+   "Title": "Biome and anomaly map",
+   "ScienceValue": 25,
+   "DataMb": 600,
+   "DurationSeconds": 1,
+   "EcPerSecond": 1,
+   "Situations": [
+    "InSpaceHigh"
+   ]
+  },
+  {
+   "Id": "SCANsatResources",
+   "Title": "Resource map",
+   "ScienceValue": 10,
+   "DataMb": 300,
+   "DurationSeconds": 1,
+   "EcPerSecond": 1,
+   "Situations": [
+    "InSpaceHigh"
+   ]
+  },
+  {
+   "Id": "SCANsatVisual",
+   "Title": "Visual map",
+   "ScienceValue": 15,
+   "DataMb": 300,
+   "DurationSeconds": 1,
+   "EcPerSecond": 1,
+   "Situations": [
+    "InSpaceHigh"
+   ]
+  },
+  {
+   "Id": "temperatureScan",
+   "Title": "Temperature Reading",
+   "ScienceValue": 3,
+   "DataMb": 0.45,
+   "DurationSeconds": 138,
+   "EcPerSecond": 0.002,
+   "Situations": [
+    "Surface@Biomes",
+    "FlyingLow@Biomes",
+    "FlyingHigh",
+    "InSpaceLow",
+    "InSpaceHigh"
+   ]
+  },
+  {
+   "Id": "geigerCounter",
+   "Title": "Radiation Reading",
+   "ScienceValue": 4,
+   "DataMb": 0.5,
+   "DurationSeconds": 497,
+   "EcPerSecond": 0.005,
+   "Situations": [
+    "Surface@Biomes",
+    "FlyingLow",
+    "FlyingHigh",
+    "Space"
+   ]
+  },
+  {
+   "Id": "barometerScan",
+   "Title": "Pressure Reading",
+   "ScienceValue": 9,
+   "DataMb": 3.5,
+   "DurationSeconds": 916,
+   "EcPerSecond": 0.05,
+   "Situations": [
+    "Surface@Biomes",
+    "FlyingLow@Biomes",
+    "FlyingHigh"
+   ],
+   "Bodies": "Atmospheric"
+  },
+  {
+   "Id": "mysteryGoo",
+   "Title": "Fluid Sample Watch",
+   "ScienceValue": 6,
+   "DataMb": 429,
+   "DurationSeconds": 641,
+   "EcPerSecond": 0.18,
+   "Situations": [
+    "SrfLanded",
+    "SrfSplashed",
+    "FlyingLow",
+    "FlyingHigh",
+    "InSpaceLow",
+    "InSpaceHigh"
+   ],
+   "SampleRuns": 1
+  },
+  {
+   "Id": "mobileMaterialsLab",
+   "Title": "Materials Exposure",
+   "ScienceValue": 18,
+   "DataMb": 3084,
+   "DurationSeconds": 1246,
+   "EcPerSecond": 2.04,
+   "Situations": [
+    "SrfLanded",
+    "SrfSplashed",
+    "FlyingLow",
+    "FlyingHigh",
+    "InSpaceLow",
+    "InSpaceHigh"
+   ],
+   "SampleRuns": 1
+  },
+  {
+   "Id": "seismicScan",
+   "Title": "Seismic Reading",
+   "ScienceValue": 12,
+   "DataMb": 200,
+   "DurationSeconds": 317248,
+   "EcPerSecond": 0.0076,
+   "Situations": [
+    "SrfLanded@Biomes"
+   ]
+  },
+  {
+   "Id": "gravityScan",
+   "Title": "Gravity Reading",
+   "ScienceValue": 16,
+   "DataMb": 26014,
+   "DurationSeconds": 1959086,
+   "EcPerSecond": 0.041,
+   "Situations": [
+    "Surface@Biomes",
+    "InSpaceLow",
+    "InSpaceHigh"
+   ]
+  },
+  {
+   "Id": "crewReport",
+   "Title": "Crew Observations",
+   "ScienceValue": 3,
+   "DataMb": 0.2,
+   "DurationSeconds": 294,
+   "EcPerSecond": 0.01,
+   "Situations": [
+    "Surface@Biomes",
+    "FlyingLow",
+    "FlyingHigh",
+    "InSpaceLow",
+    "InSpaceHigh"
+   ],
+   "Crewed": true
+  },
+  {
+   "Id": "evaReport",
+   "Title": "Spacewalk Observations",
+   "ScienceValue": 10,
+   "DataMb": 0.25,
+   "DurationSeconds": 45,
+   "EcPerSecond": 0,
+   "Situations": [
+    "Surface@Biomes",
+    "InSpaceLow",
+    "InSpaceHigh"
+   ]
+  },
+  {
+   "Id": "surfaceSample",
+   "Title": "Ground Sample",
+   "ScienceValue": 22,
+   "DataMb": 986,
+   "DurationSeconds": 55,
+   "EcPerSecond": 0,
+   "Situations": [
+    "SrfLanded@Biomes"
+   ],
+   "Gathered": true,
+   "Needs": {
+    "Facility": "astronaut",
+    "Level": 2
+   }
+  },
+  {
+   "Id": "TarsierSpaceTech.SpaceTelescope",
+   "Title": "Telescope Imaging",
+   "ScienceValue": 25,
+   "DataMb": 60,
+   "DurationSeconds": 1,
+   "EcPerSecond": 0,
+   "Situations": [
+    "InSpaceLow",
+    "InSpaceHigh"
+   ]
+  },
+  {
+   "Id": "TarsierSpaceTech.ChemCam",
+   "Title": "Laser Spectrometry",
+   "ScienceValue": 18,
+   "DataMb": 37.5,
+   "DurationSeconds": 1,
+   "EcPerSecond": 0,
+   "Situations": [
+    "SrfLanded@Biomes"
+   ],
+   "Bodies": "NotStar"
+  }
+ ],
+ "SetupGroups": [
+  {
+   "Id": "UnmannedExperiments",
+   "Setups": [
+    {
+     "ExperimentId": "kerbalism_TELEMETRY",
+     "Node": "start"
+    },
+    {
+     "ExperimentId": "temperatureScan",
+     "Node": "engineering101"
+    },
+    {
+     "ExperimentId": "geigerCounter",
+     "Node": "engineering101"
+    },
+    {
+     "ExperimentId": "kerbalism_LITE",
+     "Node": "engineering101"
+    },
+    {
+     "ExperimentId": "kerbalism_MITE",
+     "Node": "generalRocketry"
+    },
+    {
+     "ExperimentId": "kerbalism_SITE",
+     "Node": "advRocketry"
+    },
+    {
+     "ExperimentId": "seismicScan",
+     "Node": "electronics"
+    }
+   ]
+  }
+ ],
+ "Equipment": [
+  {
+   "PartId": "CoreCommandC_Prefab_ProbeCoreSmallA",
+   "Drive": {
+    "DataMb": 0.5,
+    "SampleSlots": 0
+   },
+   "Slots": {
+    "Group": "UnmannedExperiments",
+    "Count": 1,
+    "Upgrades": [
+     {
+      "Node": "basicScience",
+      "Slots": 2
+     }
+    ]
+   }
+  },
+  {
+   "PartId": "CoreCommandC_Prefab_ProbeCoreMediumA",
+   "Drive": {
+    "DataMb": 1,
+    "SampleSlots": 0
+   },
+   "Slots": {
+    "Group": "UnmannedExperiments",
+    "Count": 1,
+    "Upgrades": [
+     {
+      "Node": "basicScience",
+      "Slots": 2
+     }
+    ]
+   }
+  },
+  {
+   "PartId": "CoreCommandC_Prefab_ProbeCoreLargeA",
+   "Drive": {
+    "DataMb": 2,
+    "SampleSlots": 0
+   },
+   "Slots": {
+    "Group": "UnmannedExperiments",
+    "Count": 1,
+    "Upgrades": [
+     {
+      "Node": "basicScience",
+      "Slots": 2
+     }
+    ]
+   }
+  },
+  {
+   "PartId": "CoreCommandA_Prefab_MediumCapsuleVariantA",
+   "Experiments": [
+    "crewReport"
+   ],
+   "Drive": {
+    "DataMb": 2,
+    "SampleSlots": 3
+   }
+  },
+  {
+   "PartId": "CoreCommandB_Prefab_SmallLanderA",
+   "Experiments": [
+    "crewReport"
+   ],
+   "Drive": {
+    "DataMb": 3,
+    "SampleSlots": 2
+   }
+  },
+  {
+   "PartId": "CoreCommandB_Prefab_SmallLanderB",
+   "Experiments": [
+    "crewReport"
+   ],
+   "Drive": {
+    "DataMb": 3,
+    "SampleSlots": 2
+   }
+  },
+  {
+   "PartId": "KittenBackPackPart",
+   "Experiments": [
+    "evaReport",
+    "surfaceSample"
+   ],
+   "Drive": {
+    "DataMb": 0,
+    "SampleSlots": 0,
+    "Unlimited": true
+   }
+  },
+  {
+   "PartId": "KsaScience_Thermometer",
+   "Experiments": [
+    "temperatureScan"
+   ]
+  },
+  {
+   "PartId": "KsaScience_GeigerCounter",
+   "Experiments": [
+    "geigerCounter"
+   ]
+  },
+  {
+   "PartId": "KsaScience_Barometer",
+   "Experiments": [
+    "barometerScan"
+   ]
+  },
+  {
+   "PartId": "KsaScience_Seismometer",
+   "Experiments": [
+    "seismicScan"
+   ]
+  },
+  {
+   "PartId": "KsaScience_Gravimeter",
+   "Experiments": [
+    "gravityScan"
+   ]
+  },
+  {
+   "PartId": "KsaScience_GooCanister",
+   "Experiments": [
+    "mysteryGoo"
+   ],
+   "Drive": {
+    "DataMb": 0,
+    "SampleSlots": 1,
+    "Private": true
+   }
+  },
+  {
+   "PartId": "KsaScience_MaterialsBay",
+   "Experiments": [
+    "mobileMaterialsLab"
+   ],
+   "Drive": {
+    "DataMb": 0,
+    "SampleSlots": 4,
+    "Private": true
+   }
+  },
+  {
+   "PartId": "KsaScience_Antenna8",
+   "Transmitter": {
+    "MbPerSecond": 0.0015,
+    "EcPerSecond": 0.012,
+    "AntennaPower": 250000
+   }
+  },
+  {
+   "PartId": "KsaScience_Antenna16",
+   "Transmitter": {
+    "MbPerSecond": 0.0022,
+    "EcPerSecond": 0.02,
+    "AntennaPower": 500000
+   }
+  },
+  {
+   "PartId": "KsaScience_AntennaHG5",
+   "Transmitter": {
+    "MbPerSecond": 0.0045,
+    "EcPerSecond": 0.08,
+    "AntennaPower": 20000000,
+    "Relay": true
+   }
+  },
+  {
+   "PartId": "KsaScience_AntennaDTSM1",
+   "Transmitter": {
+    "MbPerSecond": 0.025,
+    "EcPerSecond": 0.055,
+    "AntennaPower": 2000000000
+   }
+  }
+ ],
+ "TechNodes": [
+  {
+   "Id": "start",
+   "Title": "Groundwork",
+   "ScienceCost": 0.0,
+   "Prerequisites": [],
+   "Parts": [
+    "CoreCommandC_Prefab_ProbeCoreSmallA",
+    "CoreElectricalA_Prefab_RadialBatterySmallV1A",
+    "CoreFairingA_Prefab_Nosecone05WBallisticA",
+    "CoreFairingA_Prefab_Nosecone05WBluntA",
+    "CoreIVASpaceA_Prefab_MediumCapsuleA",
+    "CorePropulsionA_Prefab_SRBA1",
+    "CorePropulsionA_Prefab_SRBA2",
+    "CorePropulsionA_Prefab_SRBA3",
+    "CorePropulsionA_Prefab_SRBA4",
+    "CorePropulsionA_Prefab_SRBB1",
+    "CorePropulsionA_Prefab_SRBB2",
+    "CorePropulsionA_Prefab_SRBB3",
+    "CorePropulsionA_Prefab_SRBB4",
+    "CorePropulsionA_Prefab_SRBC1",
+    "CorePropulsionA_Prefab_SRBC2",
+    "CorePropulsionA_Prefab_SRBC3",
+    "KittenBackPackPart",
+    "KsaScience_Antenna8",
+    "KsaScience_GooCanister",
+    "KsaScience_Thermometer",
+    "LightPart"
+   ],
+   "AnyPrerequisite": false
+  },
+  {
+   "Id": "basicRocketry",
+   "Title": "First Rockets",
+   "ScienceCost": 6.0,
+   "Prerequisites": [
+    "start"
+   ],
+   "Parts": [
+    "CoreFairingA_Prefab_Nosecone1WBluntA",
+    "CoreFuelTankA_Prefab_LF1W1HA",
+    "CoreFuelTankA_Prefab_LF1W1HB",
+    "CoreFuelTankA_Prefab_LF1W1HC",
+    "CoreFuelTankA_Prefab_LF1WHalfHA",
+    "CoreFuelTankA_Prefab_LF1WHalfHB",
+    "CoreFuelTankA_Prefab_LF1WHalfHC",
+    "CorePropulsionA_Prefab_EngineA4",
+    "CorePropulsionA_Prefab_SRBCSegmentLargeA",
+    "CorePropulsionA_Prefab_SRBCSegmentMediumA",
+    "CorePropulsionA_Prefab_SRBCSegmentNoseconeA",
+    "CorePropulsionA_Prefab_SRBCSegmentSmallA",
+    "CorePropulsionA_Prefab_SRBCSegmentSmallB",
+    "CorePropulsionA_Prefab_SRBCSegmentThrustAssemblyA",
+    "CoreStructuralA_Prefab_BridgingAdapter1WHalf",
+    "CoreStructuralA_Prefab_BridgingAdapterHollow1WHalf"
+   ],
+   "AnyPrerequisite": false
+  },
+  {
+   "Id": "engineering101",
+   "Title": "Workshop",
+   "ScienceCost": 6.0,
+   "Prerequisites": [
+    "start"
+   ],
+   "Parts": [
+    "CoreCouplingA_Prefab_Decoupler1WA",
+    "CoreCouplingA_Prefab_Decoupler1WB",
+    "CoreCouplingA_Prefab_DecouplerHalfWA",
+    "CoreCouplingA_Prefab_DecouplerHalfWB",
+    "CoreCouplingA_Prefab_DecouplerQuarterWA",
+    "CoreCouplingA_Prefab_DecouplerQuarterWB",
+    "KsaScience_GeigerCounter"
+   ],
+   "AnyPrerequisite": false
+  },
+  {
+   "Id": "stability",
+   "Title": "Steady Flight",
+   "ScienceCost": 15.0,
+   "Prerequisites": [
+    "basicRocketry"
+   ],
+   "Parts": [
+    "CoreFairingA_Prefab_AeroshroudMediumV1A",
+    "CoreFairingA_Prefab_AeroshroudMediumV2A",
+    "CoreFairingA_Prefab_AeroshroudSmallV1A",
+    "CoreFairingA_Prefab_AeroshroudSmallV2A",
+    "CoreStructuralA_Prefab_RadialDecouplerSmallA",
+    "KsaScience_Barometer"
+   ],
+   "AnyPrerequisite": false
+  },
+  {
+   "Id": "generalRocketry",
+   "Title": "Stronger Boosters",
+   "ScienceCost": 15.0,
+   "Prerequisites": [
+    "basicRocketry"
+   ],
+   "Parts": [
+    "CoreFairingA_Prefab_Interstage1W1HA",
+    "CoreFairingA_Prefab_Interstage1WHalfHA",
+    "CoreFairingA_Prefab_Interstage1WQuarterHA",
+    "CoreFairingA_Prefab_InterstageBridge1WHalfWA",
+    "CoreFairingA_Prefab_InterstageBridgeHollow1WHalfWA",
+    "CoreFairingA_Prefab_InterstageBridgePetal1WHalfWA",
+    "CoreFairingA_Prefab_InterstageHalfW1HA",
+    "CoreFairingA_Prefab_Nosecone1WBallisticA",
+    "CoreFairingA_Prefab_Nosecone1WCantedA",
+    "CoreFairingA_Prefab_SRB1WForwardSkirtA",
+    "CorePropulsionA_Prefab_EngineA3",
+    "CorePropulsionA_Prefab_EngineA6",
+    "CorePropulsionC_Prefab_SRBDSegmentLargeA",
+    "CorePropulsionC_Prefab_SRBDThrustAssemblyA"
+   ],
+   "AnyPrerequisite": false
+  },
+  {
+   "Id": "survivability",
+   "Title": "Keeping Alive",
+   "ScienceCost": 15.0,
+   "Prerequisites": [
+    "engineering101"
+   ],
+   "Parts": [
+    "CoreCommandC_Prefab_ProbeCoreMediumA",
+    "CoreElectricalA_Prefab_LightSmallA",
+    "CoreElectricalA_Prefab_LightSmallB",
+    "CoreElectricalA_Prefab_LightSmallC",
+    "CoreElectricalA_Prefab_RadialBatteryMediumV1A",
+    "CoreElectricalA_Prefab_SolarPanelFixedSmallV1A",
+    "CoreUtilityA_Prefab_RadialParachuteMediumA",
+    "CoreUtilityA_Prefab_RadialParachuteMediumB",
+    "KsaScience_Antenna16"
+   ],
+   "AnyPrerequisite": false
+  },
+  {
+   "Id": "generalConstruction",
+   "Title": "Struts and Panels",
+   "ScienceCost": 15.0,
+   "Prerequisites": [
+    "engineering101"
+   ],
+   "Parts": [
+    "CoreFairingA_Prefab_AeroshroudLargeV1A",
+    "CoreFairingA_Prefab_AeroshroudLargeV2A",
+    "CoreFairingA_Prefab_AeroshroudLargeV3A",
+    "CoreStructuralA_Prefab_PanelAA",
+    "CoreStructuralA_Prefab_PanelAB",
+    "CoreStructuralA_Prefab_PanelAC",
+    "CoreStructuralA_Prefab_PanelAD",
+    "CoreStructuralA_Prefab_PanelBA",
+    "CoreStructuralA_Prefab_PanelBB",
+    "CoreStructuralA_Prefab_PanelBC",
+    "CoreStructuralA_Prefab_PanelBD",
+    "CoreStructuralA_Prefab_PanelCA",
+    "CoreStructuralA_Prefab_PanelCB",
+    "CoreStructuralA_Prefab_PanelCC",
+    "CoreStructuralA_Prefab_PanelCD",
+    "CoreStructuralA_Prefab_PanelDA",
+    "CoreStructuralA_Prefab_PanelDB",
+    "CoreStructuralA_Prefab_PanelDC",
+    "CoreStructuralA_Prefab_PanelDD",
+    "CoreStructuralA_Prefab_PanelEA",
+    "CoreStructuralA_Prefab_PanelEB",
+    "CoreStructuralA_Prefab_PanelEC",
+    "CoreStructuralA_Prefab_PanelED",
+    "CoreStructuralA_Prefab_PanelFA",
+    "CoreStructuralA_Prefab_PanelFB",
+    "CoreStructuralA_Prefab_PanelFC",
+    "CoreStructuralA_Prefab_PanelFD",
+    "CoreStructuralA_Prefab_PanelGA",
+    "CoreStructuralA_Prefab_PanelGB",
+    "CoreStructuralA_Prefab_PanelGC",
+    "CoreStructuralA_Prefab_PanelGD",
+    "CoreStructuralA_Prefab_PanelHA",
+    "CoreStructuralA_Prefab_PanelHB",
+    "CoreStructuralA_Prefab_PanelHC",
+    "CoreStructuralA_Prefab_PanelHD",
+    "CoreStructuralA_Prefab_StrutCubeHalfW1HalfHA",
+    "CoreStructuralA_Prefab_StrutCubeHalfW1HalfHB",
+    "CoreStructuralA_Prefab_StrutCubeHalfWHalfHA",
+    "CoreStructuralA_Prefab_StrutCubeHalfWHalfHB",
+    "CoreStructuralA_Prefab_StrutCubeNode1W1WA",
+    "CoreStructuralA_Prefab_StrutCubeNode1W1WB",
+    "CoreStructuralA_Prefab_StrutCubeNode1W1WC",
+    "CoreStructuralA_Prefab_StrutCubeNodeHalfWHalfHA",
+    "CoreStructuralA_Prefab_StrutCubeNodeHalfWHalfHB",
+    "CoreStructuralA_Prefab_StrutCubeNodeHalfWHalfHC",
+    "CoreStructuralA_Prefab_StrutCubeNodeHalfWHalfHD",
+    "CoreStructuralA_Prefab_SurfaceAttachMount1WA",
+    "CoreStructuralA_Prefab_SurfaceAttachMount2WA",
+    "CoreStructuralA_Prefab_SurfaceAttachMountHalfWA",
+    "CoreUtilityA_Prefab_HandrailA",
+    "CoreUtilityA_Prefab_LadderA"
+   ],
+   "AnyPrerequisite": false
+  },
+  {
+   "Id": "flightControl",
+   "Title": "Attitude Thrusters",
+   "ScienceCost": 36.0,
+   "Prerequisites": [
+    "stability"
+   ],
+   "Parts": [
+    "CoreFuelTankA_Prefab_MP1WHalfHA",
+    "CoreFuelTankA_Prefab_MP1WHalfHB",
+    "CoreFuelTankA_Prefab_MP1WHalfHC",
+    "CoreFuelTankA_Prefab_MP1WHalfHD",
+    "CoreFuelTankA_Prefab_RadialMPHalfWA",
+    "CoreFuelTankA_Prefab_RadialMPHalfWB",
+    "CoreFuelTankA_Prefab_RadialMPQuarterWA",
+    "CorePropulsionB_Prefab_RCSSmallEightHornV1A",
+    "CorePropulsionB_Prefab_RCSSmallEightHornV1B",
+    "CorePropulsionB_Prefab_RCSSmallFiveHornV1A",
+    "CorePropulsionB_Prefab_RCSSmallFiveHornV1B",
+    "CorePropulsionB_Prefab_RCSSmallFourHornV1A",
+    "CorePropulsionB_Prefab_RCSSmallFourHornV1B",
+    "CorePropulsionB_Prefab_RCSSmallFourHornV2A",
+    "CorePropulsionB_Prefab_RCSSmallFourHornV2B",
+    "CorePropulsionB_Prefab_RCSSmallOneHornV1A",
+    "CorePropulsionB_Prefab_RCSSmallOneHornV1B",
+    "CorePropulsionB_Prefab_RCSSmallOneHornV2A",
+    "CorePropulsionB_Prefab_RCSSmallOneHornV2B",
+    "CorePropulsionB_Prefab_RCSSmallTwoHornV1A",
+    "CorePropulsionB_Prefab_RCSSmallTwoHornV1B"
+   ],
+   "AnyPrerequisite": false
+  },
+  {
+   "Id": "advRocketry",
+   "Title": "Medium Lift",
+   "ScienceCost": 36.0,
+   "Prerequisites": [
+    "generalRocketry"
+   ],
+   "Parts": [
+    "CoreCouplingA_Prefab_Decoupler2WA",
+    "CoreCouplingA_Prefab_Decoupler2WB",
+    "CoreFairingA_Prefab_Interstage2W1HA",
+    "CoreFairingA_Prefab_Interstage2W2HA",
+    "CoreFairingA_Prefab_Interstage2WHalfHA",
+    "CoreFairingA_Prefab_InterstageBridge2W1WA",
+    "CoreFairingA_Prefab_InterstageBridgeHollow2W1WA",
+    "CoreFairingA_Prefab_InterstageBridgePetal2W1WA",
+    "CoreFairingA_Prefab_Nosecone2WBallisticA",
+    "CoreFairingA_Prefab_Nosecone2WBluntA",
+    "CoreFairingA_Prefab_Nosecone2WCantedA",
+    "CoreFuelTankA_Prefab_LF2W1HA",
+    "CoreFuelTankA_Prefab_LF2W1HB",
+    "CoreFuelTankA_Prefab_LF2W2HA",
+    "CoreFuelTankA_Prefab_LF2W2HB",
+    "CoreFuelTankA_Prefab_LF2W2HC",
+    "CorePropulsionA_Prefab_EngineA2",
+    "CorePropulsionA_Prefab_EngineA5",
+    "CoreStructuralA_Prefab_BridgingAdapter2HalfW2W",
+    "CoreStructuralA_Prefab_BridgingAdapter2W1W",
+    "CoreStructuralA_Prefab_BridgingAdapterHollow2HalfW2W",
+    "CoreStructuralA_Prefab_BridgingAdapterHollow2W1W",
+    "CoreStructuralA_Prefab_EnginePlate05WQuad2WA",
+    "CoreStructuralA_Prefab_EnginePlate1WSingle2WA"
+   ],
+   "AnyPrerequisite": false
+  },
+  {
+   "Id": "basicScience",
+   "Title": "Science Kits",
+   "ScienceCost": 36.0,
+   "Prerequisites": [
+    "survivability"
+   ],
+   "Parts": [
+    "CoreCommandC_Prefab_ProbeCoreLargeA",
+    "KsaScience_AntennaHG5",
+    "KsaScience_MaterialsBay"
+   ],
+   "AnyPrerequisite": false
+  },
+  {
+   "Id": "electrics",
+   "Title": "Power Storage",
+   "ScienceCost": 36.0,
+   "Prerequisites": [
+    "survivability"
+   ],
+   "Parts": [
+    "CoreElectricalA_Prefab_InlineBattery1WBankV1A",
+    "CoreElectricalA_Prefab_SolarPanelTrackerMediumV1A"
+   ],
+   "AnyPrerequisite": false
+  },
+  {
+   "Id": "enhancedSurvivability",
+   "Title": "Crew Safety",
+   "ScienceCost": 36.0,
+   "Prerequisites": [
+    "survivability"
+   ],
+   "Parts": [
+    "CoreLifeSupportA_Prefab_AirTankA",
+    "CoreLifeSupportA_Prefab_AirTankB",
+    "CoreLifeSupportA_Prefab_SupplyLockerA",
+    "CoreLifeSupportA_Prefab_SupplyLockerB",
+    "CoreLifeSupportA_Prefab_WaterTankA",
+    "CoreLifeSupportA_Prefab_WaterTankB",
+    "CorePropulsionA_Prefab_LESA",
+    "CorePropulsionA_Prefab_LESSegmentNoseconeA",
+    "CorePropulsionA_Prefab_LESSegmentThrustAssemblyA",
+    "CoreUtilityA_Prefab_ParachuteBayA",
+    "CoreUtilityA_Prefab_RadialParachuteSmallA",
+    "CoreUtilityA_Prefab_RadialParachuteSmallB"
+   ],
+   "AnyPrerequisite": false
+  },
+  {
+   "Id": "advConstruction",
+   "Title": "Trusses and Modules",
+   "ScienceCost": 36.0,
+   "Prerequisites": [
+    "generalConstruction"
+   ],
+   "Parts": [
+    "CoreServiceModuleA_Prefab_SetA1SingleA",
+    "CoreServiceModuleA_Prefab_SetA2DoubleA",
+    "CoreServiceModuleA_Prefab_SetA3TripleA",
+    "CoreServiceModuleA_Prefab_SetA4QuadA",
+    "CoreStructuralA_Prefab_StrutHex1HA",
+    "CoreStructuralA_Prefab_StrutHex1HB",
+    "CoreStructuralA_Prefab_StrutHexHalfHA",
+    "CoreStructuralA_Prefab_StrutHexHalfHB",
+    "CoreStructuralA_Prefab_StrutOcto1HA",
+    "CoreStructuralA_Prefab_StrutOcto1HB",
+    "CoreStructuralA_Prefab_StrutOcto2HA",
+    "CoreStructuralA_Prefab_StrutOcto2HB",
+    "CoreStructuralA_Prefab_StrutOctoEndcap1HA",
+    "CoreStructuralA_Prefab_StrutOctoEndcap2HA",
+    "CoreStructuralA_Prefab_StrutOctoHalfHA",
+    "CoreStructuralA_Prefab_StrutOctoHalfHB",
+    "CoreStructuralA_Prefab_Truss1W2HGirderA",
+    "CoreStructuralA_Prefab_Truss1W2HGirderB",
+    "CoreStructuralA_Prefab_Truss1WAdapterA",
+    "CoreStructuralA_Prefab_Truss1WAdapterB"
+   ],
+   "AnyPrerequisite": false
+  },
+  {
+   "Id": "advFlightControl",
+   "Title": "Reaction Control",
+   "ScienceCost": 85.0,
+   "Prerequisites": [
+    "flightControl"
+   ],
+   "Parts": [
+    "CoreFuelTankA_Prefab_MP1W1HA",
+    "CoreFuelTankA_Prefab_MP1W1HB",
+    "CoreFuelTankA_Prefab_MP1W1HC",
+    "CoreFuelTankA_Prefab_MP1W1HD",
+    "CoreFuelTankB_Prefab_BaypartTankA",
+    "CoreFuelTankB_Prefab_BaypartTankB",
+    "CoreFuelTankB_Prefab_BaypartTankC",
+    "CoreFuelTankB_Prefab_BaypartTankD",
+    "CorePropulsionB_Prefab_RCSMediumFourHornV1A",
+    "CorePropulsionB_Prefab_RCSMediumFourHornV1B",
+    "CorePropulsionB_Prefab_RCSMediumFourHornV2A",
+    "CorePropulsionB_Prefab_RCSMediumFourHornV2B",
+    "CorePropulsionB_Prefab_RCSMediumSixHornV1A",
+    "CorePropulsionB_Prefab_RCSMediumSixHornV1B",
+    "CorePropulsionB_Prefab_RCSMediumSixHornV2A",
+    "CorePropulsionB_Prefab_RCSMediumSixHornV2B",
+    "CorePropulsionB_Prefab_RCSMediumTwoHornV1A",
+    "CorePropulsionB_Prefab_RCSMediumTwoHornV1B",
+    "CorePropulsionB_Prefab_RCSMediumTwoHornV2A",
+    "CorePropulsionB_Prefab_RCSMediumTwoHornV2B"
+   ],
+   "AnyPrerequisite": false
+  },
+  {
+   "Id": "heavyRocketry",
+   "Title": "Heavy Lift",
+   "ScienceCost": 85.0,
+   "Prerequisites": [
+    "advRocketry"
+   ],
+   "Parts": [
+    "CoreFairingA_Prefab_SRB2WForwardSkirtA",
+    "CoreFuelTankA_Prefab_LF2W4HA",
+    "CoreFuelTankA_Prefab_LF2W4HB",
+    "CoreFuelTankA_Prefab_LF2W4HC",
+    "CoreFuelTankA_Prefab_LF2W4HD",
+    "CorePropulsionC_Prefab_SRBESegmentLargeA",
+    "CorePropulsionC_Prefab_SRBEThrustAssemblyA",
+    "CoreStructuralA_Prefab_RadialDecouplerLargeA"
+   ],
+   "AnyPrerequisite": false
+  },
+  {
+   "Id": "fuelSystems",
+   "Title": "Fuel Transfer",
+   "ScienceCost": 85.0,
+   "Prerequisites": [
+    "advRocketry"
+   ],
+   "Parts": [
+    "CoreFuelTankA_Prefab_FuelPortA"
+   ],
+   "AnyPrerequisite": false
+  },
+  {
+   "Id": "landing",
+   "Title": "Touchdown",
+   "ScienceCost": 85.0,
+   "Prerequisites": [
+    "basicScience"
+   ],
+   "Parts": [
+    "CoreCommandB_Prefab_SmallLanderA",
+    "CoreCommandB_Prefab_SmallLanderB",
+    "CoreLandingA_Prefab_MediumLandingLegA",
+    "CoreThermalA_Prefab_Heatshield2HalfWA",
+    "CoreThermalA_Prefab_Heatshield2HalfWFairingA",
+    "CoreThermalA_Prefab_Heatshield2HalfWFairingB",
+    "CoreThermalA_Prefab_Heatshield2WA",
+    "CoreThermalA_Prefab_Heatshield2WFairingA",
+    "CoreThermalA_Prefab_Heatshield2WFairingB",
+    "CoreThermalA_Prefab_Heatshield3WA",
+    "CoreThermalA_Prefab_Heatshield3WFairingA",
+    "CoreThermalA_Prefab_Heatshield3WFairingB",
+    "KsaScience_Seismometer"
+   ],
+   "AnyPrerequisite": false
+  },
+  {
+   "Id": "electronics",
+   "Title": "Instrument Electronics",
+   "ScienceCost": 85.0,
+   "Prerequisites": [
+    "basicScience"
+   ],
+   "Parts": [
+    "KsaScience_Gravimeter"
+   ],
+   "AnyPrerequisite": false
+  },
+  {
+   "Id": "advElectrics",
+   "Title": "Chemical Power",
+   "ScienceCost": 85.0,
+   "Prerequisites": [
+    "electrics"
+   ],
+   "Parts": [
+    "CoreElectricalA_Prefab_BayFuelcellSmallA",
+    "CoreElectricalA_Prefab_InlineBattery2WBankV1A",
+    "KsaScience_AntennaDTSM1"
+   ],
+   "AnyPrerequisite": false
+  },
+  {
+   "Id": "simpleCommandModules",
+   "Title": "Crew Capsules",
+   "ScienceCost": 85.0,
+   "Prerequisites": [
+    "enhancedSurvivability"
+   ],
+   "Parts": [
+    "CoreCommandA_Prefab_MediumCapsuleVariantA"
+   ],
+   "AnyPrerequisite": false
+  },
+  {
+   "Id": "specializedConstruction",
+   "Title": "Docking",
+   "ScienceCost": 85.0,
+   "Prerequisites": [
+    "advConstruction"
+   ],
+   "Parts": [
+    "CoreCouplingA_Prefab_DockingPort1WAndrogynousA"
+   ],
+   "AnyPrerequisite": false
+  },
+  {
+   "Id": "heavierRocketry",
+   "Title": "Super Heavy Lift",
+   "ScienceCost": 200.0,
+   "Prerequisites": [
+    "heavyRocketry"
+   ],
+   "Parts": [
+    "CoreCouplingA_Prefab_Decoupler3WA",
+    "CoreCouplingA_Prefab_Decoupler3WB",
+    "CoreFairingA_Prefab_Interstage3W1HA",
+    "CoreFairingA_Prefab_Interstage3W2HA",
+    "CoreFairingA_Prefab_Interstage3W3HA",
+    "CoreFairingA_Prefab_Interstage3W3HB",
+    "CoreFairingA_Prefab_Interstage3WHalfHA",
+    "CoreFairingA_Prefab_InterstageBridge3W2WA",
+    "CoreFairingA_Prefab_InterstageBridgeHollow3W2WA",
+    "CoreFuelTankA_Prefab_LF3W3HA",
+    "CoreFuelTankA_Prefab_LF3W3HB",
+    "CoreStructuralA_Prefab_BridgingAdapter3W2W",
+    "CoreStructuralA_Prefab_BridgingAdapterHollow3W2W",
+    "CoreStructuralA_Prefab_EnginePlate1WDouble3WA",
+    "CoreStructuralA_Prefab_EnginePlate1WQuad3WA",
+    "CoreStructuralA_Prefab_EnginePlate1WSingle3WA",
+    "CoreStructuralA_Prefab_EnginePlate1WTriple3WA",
+    "CoreStructuralA_Prefab_EnginePlate2WSingle3WA"
+   ],
+   "AnyPrerequisite": false
+  },
+  {
+   "Id": "specializedControl",
+   "Title": "Precision Control",
+   "ScienceCost": 200.0,
+   "Prerequisites": [
+    "advFlightControl"
+   ],
+   "Parts": [
+    "CorePropulsionB_Prefab_RCSLargeEightHornV1A",
+    "CorePropulsionB_Prefab_RCSLargeFiveHornV1A",
+    "CorePropulsionB_Prefab_RCSLargeFiveHornV1B",
+    "CorePropulsionB_Prefab_RCSLargeFourHornV1A",
+    "CorePropulsionB_Prefab_RCSLargeFourHornV1B"
+   ],
+   "AnyPrerequisite": false
+  },
+  {
+   "Id": "shortTermHabitation",
+   "Title": "Short Stays",
+   "ScienceCost": 200.0,
+   "Prerequisites": [
+    "simpleCommandModules",
+    "advConstruction"
+   ],
+   "Parts": [
+    "CoreLifeSupportA_Prefab_HabitatModule2W4H"
+   ],
+   "AnyPrerequisite": false
+  },
+  {
+   "Id": "largeVolumeContainment",
+   "Title": "Bulk Tanks",
+   "ScienceCost": 450.0,
+   "Prerequisites": [
+    "heavierRocketry",
+    "fuelSystems"
+   ],
+   "Parts": [
+    "CoreFuelTankA_Prefab_LF3W6HA",
+    "CoreFuelTankA_Prefab_LF3W6HB",
+    "CoreFuelTankA_Prefab_LF3W6HC",
+    "CoreFuelTankA_Prefab_LF3W6HD"
+   ],
+   "AnyPrerequisite": false
+  },
+  {
+   "Id": "longTermHabitation",
+   "Title": "Long Stays",
+   "ScienceCost": 450.0,
+   "Prerequisites": [
+    "shortTermHabitation"
+   ],
+   "Parts": [
+    "CoreLifeSupportA_Prefab_HabitatModule3W6H"
+   ],
+   "AnyPrerequisite": false
+  },
+  {
+   "Id": "fusionRockets",
+   "Title": "Fusion Drives",
+   "ScienceCost": 1000.0,
+   "Prerequisites": [
+    "heavierRocketry",
+    "advElectrics"
+   ],
+   "Parts": [
+    "CoreElectricalA_Prefab_MagneticScoopA",
+    "CorePropulsionA_Prefab_FusionTorchDriveA"
+   ],
+   "AnyPrerequisite": false
+  },
+  {
+   "Id": "exoticFuelStorage",
+   "Title": "Exotic Containment",
+   "ScienceCost": 2200.0,
+   "Prerequisites": [
+    "fusionRockets"
+   ],
+   "Parts": [
+    "CoreFuelTankA_Prefab_MagneticTrapA"
+   ],
+   "AnyPrerequisite": false
+  },
+  {
+   "Id": "antimatterPower",
+   "Title": "Antimatter",
+   "ScienceCost": 4800.0,
+   "Prerequisites": [
+    "exoticFuelStorage"
+   ],
+   "Parts": [
+    "CorePropulsionA_Prefab_AntimatterRamDriveA"
+   ],
+   "AnyPrerequisite": false
+  }
+ ],
+ "InitialNodes": [
+  "start"
+ ]
+}

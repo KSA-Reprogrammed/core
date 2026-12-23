@@ -1,0 +1,35 @@
+{
+  // The crew rules' data, matching KSP1's. Take this file out and there is no crew system.
+  "Traits": [
+    { "Id": "Pilot", "Title": "Pilot", "Description": "Holds a vessel steady and on its heading.", "Skills": [ "AutopilotSkill" ] },
+    { "Id": "Engineer", "Title": "Engineer", "Description": "Mends what breaks and runs the machinery.", "Skills": [ "RepairSkill", "ConverterSkill", "DrillSkill" ] },
+    { "Id": "Scientist", "Title": "Scientist", "Description": "Gets more out of experiments and resets them.", "Skills": [ "ScienceSkill", "ScienceResetSkill" ] }
+  ],
+  // Skills are KSP1's effect names. AutopilotSkill: SAS modes by level (0 hold, 1 prograde, 2 normal and radial,
+  // 3 target and manoeuvre). RepairSkill: parachutes repacked on EVA from level 1. ConverterSkill, DrillSkill: ISRU
+  // runs better by level. ScienceSkill, ScienceResetSkill: for the systems that read them.
+  // The four a new space center starts with: KSP1's numbers, names of our own.
+  // KSP1's own names and last name come from the install with its first names (tools/port_ksp_crew.py, names.json).
+  "Veterans": [
+    { "Name": "Orrin Starling", "Gender": "Male", "Trait": "Pilot", "Courage": 0.5, "Stupidity": 0.5, "Badass": true },
+    { "Name": "Tobin Starling", "Gender": "Male", "Trait": "Engineer", "Courage": 0.5, "Stupidity": 0.8 },
+    { "Name": "Ewart Starling", "Gender": "Male", "Trait": "Scientist", "Courage": 0.3, "Stupidity": 0.1 },
+    { "Name": "Maren Starling", "Gender": "Female", "Trait": "Pilot", "Courage": 0.55, "Stupidity": 0.4, "Badass": true }
+  ],
+  // A short list of our own, for where KSP1's is not installed (tools/port_ksp_crew.py writes that one, local only).
+  "Names": {
+    "Male": [ "Aldo", "Bartram", "Corwin", "Dunmore", "Egbert", "Fenwick", "Gerwin", "Hadley", "Ignatz", "Jorvik", "Kelby", "Lowell", "Merrit", "Norbert", "Osgood", "Pelham", "Quimby", "Rudyard", "Selwyn", "Thurston", "Ulric", "Vernor", "Wendell", "Yardley" ],
+    "Female": [ "Adeline", "Briony", "Clover", "Dorrit", "Elspeth", "Fenella", "Greta", "Hester", "Imogen", "Jessamy", "Kerenza", "Linnet", "Mabry", "Nerys", "Odette", "Petra", "Quilla", "Rowena", "Sibyl", "Tamsin", "Unity", "Verity", "Wilma", "Yvaine" ]
+  },
+  "LastName": "Starling",
+  "Hire": { "Base": 2000, "Scale": 80000, "PerCrew": 0.25, "Offset": 1.12 },
+  "Applicants": { "Target": 10, "Fewer": 3, "More": 2, "LeastDays": 1, "MostDays": 2, "DaySeconds": 86400, "SpecialNameOneIn": 20 },
+  "LevelExperience": [ 2, 8, 16, 32, 64 ],
+  "HomeExperience": { "Flight": 1, "Suborbit": 1, "Flyby": 1.5, "Orbit": 2 },
+  "AwayExperience": { "Flyby": 1, "Escape": 1, "Orbit": 1.5, "Flight": 2, "Land": 2.3, "PlantFlag": 2.5 },
+  "RecoveryReputation": 25,
+  "DeathReputation": 10,
+  "RespawnSeconds": 7200,
+  "MissingRespawn": true,
+  "ImmediateLevelUp": false
+}

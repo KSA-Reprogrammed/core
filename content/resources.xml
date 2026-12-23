@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Substances the mod adds for ISRU. Ore: crushed raw rock with whatever it yields, at a bulk
+     density of common ore (iron ores pile at 2-2.5 t/m3); a tank of it is ten kilograms for every five litres. -->
+<Assets>
+  <Substance Id="Ore" DefaultPhase="Solid">
+    <ShortName Value="Ore" />
+    <FullName Value="Ore (crushed)" />
+    <Description Value="Rock dug from the ground and crushed, for converters to turn into propellant." />
+    <Color R="0.55" G="0.42" B="0.32" />
+    <Solid>
+      <StorageTemperature K="283.15" />
+      <StorageDensity KgPerM3="2000" />
+    </Solid>
+  </Substance>
+</Assets>

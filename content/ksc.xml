@@ -1,0 +1,26 @@
+<Assets>
+  <!-- The space center before an export: one stand-in building made of the game's own pad base. -->
+  <StaticObject Id="Ksc_StandIn_Building">
+    <SubObjects>
+      <SubObject Key="Base" Ref="CoreLaunchPadA_Subpart_PadA">
+        <Transform>
+          <Position X="0.6914" />
+        </Transform>
+      </SubObject>
+    </SubObjects>
+    <GroundOffset M="0.2" />
+    <SurfaceHeight M="1.5537" />
+    <FootprintRadius M="60" />
+  </StaticObject>
+
+  <AtmosphericBody Id="Earth" Modify="Patch">
+    <Locations Modify="Extend">
+      <!-- About 400 m north of LC-39A. Only launch pads are drawn by the game, hence IsLaunchPad. -->
+      <Landmark Key="KSC Stand-in" IsLaunchPad="true">
+        <Latitude Degrees="28.6119" />
+        <Longitude Degrees="-80.60412690984597" />
+        <StaticObject Ref="Ksc_StandIn_Building" />
+      </Landmark>
+    </Locations>
+  </AtmosphericBody>
+</Assets>

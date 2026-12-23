@@ -1,0 +1,20 @@
+{
+  // Stress by Kerbalism 3.44's rule (The Unlicense), comforts and the pressure factor included.
+  // Take this file out and nobody is stressed.
+  "PerSecond": 4.63e-9,          // degeneration ("10000 days" to a breakdown in ideal quarters; cramped, alone, out of touch: 40)
+  "Variance": 0.33,              // each kerbal 1 +/- 0.33 times as touchy, by courage and stupidity
+  "Warning": 0.33,
+  "Danger": 0.66,
+  "Breakdown": 1.0,
+  "ExperienceBonus": 0.1,        // a level takes the rate down by 1 / (1 + 0.1 level)
+  "SpacePerCrew": 20,            // m3 of habitat a head for full living space
+  "LeastSpace": 0.1,
+  "Unpressurized": 10,           // quarters below the pressurized share stress ten times faster
+  "PressurizedShare": 0.9,
+  "ComfortBase": 0.1,
+  "Comforts": { "firm-ground": 0.1, "not-alone": 0.3, "call-home": 0.2, "exercise": 0.2, "panorama": 0.1, "plants": 0.1 },
+  "BreakdownsPerYear": 0.15,     // how often a breakdown comes to one at the limit
+  "YearSeconds": 9201600,        // Kerbalism's year: 426 days of 6 hours; in play, the home body's year
+  "BreakdownReputation": 30,     // KerbalBreakdownReputationPenalty, career only
+  "ValveLoss": 0.1               // "wrong valve": a tenth of a supply lost
+}

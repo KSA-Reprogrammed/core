@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Campaign.Core/Campaign.Core.csproj" />
+    <Reference Include="KSA" HintPath="$(KsaPath)\KSA.dll" Private="false" />
+    <Reference Include="Brutal.Core" HintPath="$(KsaPath)\Brutal.Core.dll" Private="false" />
+    <Reference Include="Brutal.Collections" HintPath="$(KsaPath)\Brutal.Collections.dll" Private="false" />
+    <Reference Include="Brutal.Fmod" HintPath="$(KsaPath)\Brutal.Fmod.dll" Private="false" />
+    <Reference Include="Brutal.ImGui" HintPath="$(KsaPath)\Brutal.ImGui.dll" Private="false" />
+    <Reference Include="Brutal.ImGui.Abstractions" HintPath="$(KsaPath)\Brutal.ImGui.Abstractions.dll" Private="false" />
+    <Reference Include="Brutal.Numerics" HintPath="$(KsaPath)\Brutal.Numerics.dll" Private="false" />
+    <Reference Include="Brutal.ShaderC" HintPath="$(KsaPath)\Brutal.ShaderC.dll" Private="false" />
+    <Reference Include="Brutal.Strings" HintPath="$(KsaPath)\Brutal.Strings.dll" Private="false" />
+    <Reference Include="Brutal.Vulkan" HintPath="$(KsaPath)\Brutal.Vulkan.dll" Private="false" />
+    <Reference Include="Brutal.Vulkan.Vma" HintPath="$(KsaPath)\Brutal.Vulkan.Vma.dll" Private="false" />
+    <Reference Include="Brutal.Vulkan.Abstractions" HintPath="$(KsaPath)\Brutal.Vulkan.Abstractions.dll" Private="false" />
+    <Reference Include="Planet.Render.Core" HintPath="$(KsaPath)\Planet.Render.Core.dll" Private="false" />
+    <Reference Include="BepuUtilities" HintPath="$(KsaPath)\BepuUtilities.dll" Private="false" />
+    <Reference Include="BepuPhysics" HintPath="$(KsaPath)\BepuPhysics.dll" Private="false" />
+    <!-- The in-game tests, a mod of their own that no release has. -->
+    <InternalsVisibleTo Include="KSA-Reprogrammed-InGame" />
+    <Using Include="KsaShared" />
+    <Compile Include="../Shared/FlagModel.cs" Link="Shared/FlagModel.cs" />
+    <Compile Include="../Shared/Paint.cs" Link="Shared/Paint.cs" />
+    <Compile Include="../Shared/Sheet.cs" Link="Shared/Sheet.cs" />
+    <Compile Include="../Shared/Tube.cs" Link="Shared/Tube.cs" />
+    <Compile Include="../Shared/PanelCursor.cs" Link="Shared/PanelCursor.cs" />
+    <Compile Include="../Shared/PanelOptions.cs" Link="Shared/PanelOptions.cs" />
+    <Compile Include="../Shared/ModFolders.cs" Link="Shared/ModFolders.cs" />
+    <Compile Include="../Shared/ImageTexture.cs" Link="Shared/ImageTexture.cs" />
+    <Compile Include="../Shared/KspWidgets.cs" Link="Shared/KspWidgets.cs" />
+    <Compile Include="../Shared/KspTheme.cs" Link="Shared/KspTheme.cs" />
+    <Compile Include="../Shared/KspPopup.cs" Link="Shared/KspPopup.cs" />
+    <Compile Include="../Shared/KspSlide.cs" Link="Shared/KspSlide.cs" />
+    <Compile Include="../Shared/KspLayout.cs" Link="Shared/KspLayout.cs" />
+    <Compile Include="../Shared/KspUiText.cs" Link="Shared/KspUiText.cs" />
+    <Compile Include="../Shared/TessellationBudget.cs" Link="Shared/TessellationBudget.cs" />
+    <Reference Include="Brutal.Logging" HintPath="$(KsaPath)\Brutal.Logging.dll" Private="false" />
+    <Reference Include="Brutal.Texture" HintPath="$(KsaPath)\Brutal.Texture.dll" Private="false" />
+    <Reference Include="Brutal.Texture.Abstractions" HintPath="$(KsaPath)\Brutal.Texture.Abstractions.dll" Private="false" />
+    <Reference Include="Brutal.Stb" HintPath="$(KsaPath)\Brutal.Stb.dll" Private="false" />
+    <Reference Include="Brutal.Render.Common" HintPath="$(KsaPath)\Brutal.Render.Common.dll" Private="false" />
+    <Reference Include="Planet.Core" HintPath="$(KsaPath)\Planet.Core.dll" Private="false" />
+    <Reference Include="Brutal.Glfw" HintPath="$(KsaPath)\Brutal.Glfw.dll" Private="false" />
+    <Reference Include="Brutal.Memory" HintPath="$(KsaPath)\Brutal.Memory.dll" Private="false" />
+    <Reference Include="0Harmony" HintPath="$(LoaderPath)\0Harmony.dll" Private="false" />
+  </ItemGroup>
+</Project>

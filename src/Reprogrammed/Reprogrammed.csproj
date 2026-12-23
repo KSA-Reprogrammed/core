@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The mod's own folder, but for content/ and what a release adds to it: this and the
+       modules it starts. -->
+  <PropertyGroup>
+    <AssemblyName>KSA-Reprogrammed</AssemblyName>
+    <RootNamespace>Reprogrammed</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Campaign.Ksa/Campaign.Ksa.csproj" />
+    <ProjectReference Include="../Vab.Ksa/Vab.Ksa.csproj" />
+    <ProjectReference Include="../KSAMainMenu/KSAMainMenu.csproj" />
+    <ProjectReference Include="../RealAtmospheres/RealAtmospheres.csproj" />
+    <Compile Include="../Shared/ModFolders.cs" Link="Shared/ModFolders.cs" />
+    <Compile Include="../Shared/Exporter.cs" Link="Shared/Exporter.cs" />
+    <Using Include="KsaShared" />
+    <None Include="mod.toml" CopyToOutputDirectory="PreserveNewest" />
+    <Reference Include="KSA" HintPath="$(KsaPath)\KSA.dll" Private="false" />
+    <Reference Include="StarMap.API" HintPath="$(LoaderPath)\StarMap.API.dll" Private="false" />
+    <Reference Include="0Harmony" HintPath="$(LoaderPath)\0Harmony.dll" Private="false" />
+  </ItemGroup>
+</Project>

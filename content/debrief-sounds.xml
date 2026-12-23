@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The mission debrief's sounds (src/Campaign.Ksa/UI/Debrief.cs), cut from two recordings on freesound.org. Both are Creative Commons 0 (public domain: free for any use, no credit needed).
+     Sounds/Print.wav: "Epson TM-H6000II slip printer 0" by tt_runscript, https://freesound.org/s/818993/ (0:25.1 to 0:29.4).
+     Sounds/Stamp.wav: "es-stamp.wav" by eddies2000, https://freesound.org/s/448474/ (0:03.0 to 0:03.5). -->
+<Assets>
+    <SoundFile Id="KsaReprogrammed.Stamp01" Path="Sounds/Stamp.wav" TwoD="true" />
+    <Sound Id="KsaReprogrammed.Stamp" SimSpeed="Ignore">
+        <Channel Ref="UiChannel" />
+        <SoundFiles>
+            <SoundFile Ref="KsaReprogrammed.Stamp01" />
+        </SoundFiles>
+    </Sound>
+    <SoundFile Id="KsaReprogrammed.Print01" Path="Sounds/Print.wav" TwoD="true" />
+    <Sound Id="KsaReprogrammed.Print" SimSpeed="Ignore">
+        <Channel Ref="UiChannel" />
+        <SoundFiles>
+            <SoundFile Ref="KsaReprogrammed.Print01" />
+        </SoundFiles>
+        <FadeOut Time="0.1" />
+    </Sound>
+</Assets>

@@ -1,0 +1,47 @@
+﻿# RealAtmospheres: which patches are made. Read once when the game starts; true or false, numbers with a dot.
+# Every patch is listed in the game's log (a "RealAtmospheres - patches:" line): applied, skipped (a game update
+# moved its anchor) or off (here).
+
+# A small moon no longer takes its planet's place as the body drawn in detail (terrain, clouds) when it comes nearer
+# than the planet's centre.
+nearby_body = true
+
+# The 2D cloud layer fades out over the terminator instead of at a knife edge.
+cloud_terminator = true
+
+# A body's own shadow on its terrain starts at the horizon seen from each point's height and closes over a band its
+# relief sets, instead of along one line.
+terrain_shadow = true
+
+# Thick cloud decks lit where a step's first optical depth ends, not at the step's far end (which darkens a dense deck
+# seen from afar). Applies to colour-mapped layers (gas giants) and any layer at least this thick, base to top.
+# Off: on Eve and Jool it showed no gain and threw bright blue blotches and coloured speckles over the sky above the
+# limb from low orbit (UPSTREAM.md).
+thick_deck_light = false
+deck_min_thickness_km = 8
+
+# Stars and the Milky Way hidden by a bright sky: veiled by the sky's own luminance along the ray (the star's light is
+# 9 in these units; a clear day sky is about 0.1). Fully seen below the first value, gone above the second.
+stars_hidden_by_sky = true
+stars_full_below = 0.00002
+stars_gone_above = 0.002
+
+# Stars and the Milky Way fade while something bright is in view, as an eye or a camera stops down for it: the Sun on
+# screen or within 10 degrees of its edge (less as a body hides its disc), or sunlit ground filling enough of the view.
+# The values are that share of the screen, each point weighted by how squarely the Sun strikes it: the fade begins at
+# the first and is complete at the second (log scale between). Fades out in about 0.2 s, back in about 1 s.
+stars_dimmed_by_glare = true
+stars_glare_lit_from = 0.003
+stars_glare_lit_full = 0.3
+
+# Rings shade themselves as if the Sun stood at least this many degrees over their plane. A planet without axial tilt
+# (every KSP one: Sarnus, Urlum, Neidon) has its rings edge-on to the Sun all year, which the game draws nearly black.
+# The planet's shadow on the rings and the rings' on the planet are not changed.
+ring_light = true
+ring_min_sun_deg = 20
+
+# The sky's gas (Rayleigh) density follows a body's physical atmosphere, from *.density.toml tables (this mod's
+# density folder, or <any mod>/RealAtmospheres/). keep_column: the table's shape with as much gas as the body's visual
+# scale height gives (true), or its density at the bottom matched instead (false: thicker or thinner skies).
+density_tables = true
+density_keep_column = true

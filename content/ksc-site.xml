@@ -1,0 +1,41 @@
+<Assets>
+  <!-- Where the space center is, for a site whose buildings the mod draws itself, level by level
+       (tools/port_ksp1_ksc.py). The site's centre is its launch pad. 3 km north of the game's LC-39A, which
+       would otherwise stand in the middle of the campus. -->
+  <AtmosphericBody Id="Earth" Modify="Patch">
+    <Locations Modify="Extend">
+      <!-- A launch pad: vehicles launch from here. Its static object is the pad's deck, nothing to see (decks.xml of
+           the port); the mod swaps it for the deck of the level the pad is at. -->
+      <Landmark Key="KSC" IsLaunchPad="true">
+        <Latitude Degrees="28.6400" />
+        <Longitude Degrees="-80.60412690984597" />
+        <StaticObject Ref="Ksc1Deck_L1" />
+      </Landmark>
+    </Locations>
+    <!-- Level ground under the site, the way the game does it at its own launch pads (Core/Astronomicals.xml),
+         at the same height as those (the 75 is metres, whatever the attribute says). Measured in game: the ground
+         is level to a few centimetres within a third of the radius, then eases to the land around. The site
+         reaches 1.5 km from its middle, which is 600 m west and 100 m north of the pad: so 4.5 km, about there. -->
+    <Terrain Modify="Patch">
+      <ProceduralModifiers Modify="Patch">
+        <Modifiers Modify="Extend">
+          <Decal Key="LaunchSite_KSC">
+            <Biomes><Biome KeyRef="Grass" /><Biome KeyRef="Beach" /></Biomes>
+            <Amplitude Value="0" />
+            <Order Value="9999" />
+            <Radius Value="4500" />
+            <Rotation Degrees="0" />
+            <Location Key="KSC">
+              <Latitude Degrees="28.6409" />
+              <Longitude Degrees="-80.6102755" />
+            </Location>
+            <AltitudeOffset Km="75" />
+            <SmoothFactor Value="0.69" />
+            <Additive Value="false" />
+            <HeightMap Ref="Circle"/>
+          </Decal>
+        </Modifiers>
+      </ProceduralModifiers>
+    </Terrain>
+  </AtmosphericBody>
+</Assets>

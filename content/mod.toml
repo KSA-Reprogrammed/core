@@ -1,0 +1,3 @@
+name = "KSA Reprogrammed"
+# What the game loads before an export. After one, tools/install.py lists the export's too.
+assets = [ "parts.xml", "ksc.xml", "debrief-sounds.xml", "resources.xml", "flag.xml" ]

@@ -1,0 +1,87 @@
+{
+  // The colony rules' data. Remove this file: no colonies.
+  // Amounts are kg, rates kg a day at full rate, power kW. Resources are named as the game names its substances.
+  "DaySeconds": 86400,
+  "Core": "core",
+  // What founding takes: builders aboard the landed vessel, ore from its tanks, days to build the core, at a place
+  // within Reach metres of the vessel. Kit: what the builders have left to build with when the core stands, enough
+  // for the solar field, drill, habitat and smelter in any order (metal comes only from a smelter: a smaller kit
+  // can leave a colony unable to grow).
+  "Founding": { "Builders": 2, "Cost": { "Ore": 1500 }, "BuildDays": 3, "Reach": 1000, "Kit": { "Metal": 1200 } },
+  // What a colonist uses, and how long without it kills: the game's own life support (LifeSupport: 0.895 kg of
+  // oxygen, 3.2 kg of water, 3 meals of 4/15 kg a day, one 2.3 kg scrubber canister each 1.5 days; LifeSupportLadder:
+  // dead after 9, 8, 168 and 1080 hours). Not ours to change.
+  "Needs": [
+    { "Resource": "O2(g)", "PerDay": 0.895, "DeadHours": 9 },
+    { "Resource": "LiOH(s)", "PerDay": 1.5333, "DeadHours": 8 },
+    { "Resource": "H2O(l)", "PerDay": 3.2, "DeadHours": 168 },
+    { "Resource": "Food(s)", "PerDay": 0.8, "DeadHours": 1080 }
+  ],
+  // The buildings. Every figure below is this mod's own.
+  "Buildings": [
+    {
+      "Id": "core", "Name": "Core", "Power": 3, "Housing": 2, "Footprint": 70,
+      "Storage": { "O2(g)": 30, "LiOH(s)": 50, "H2O(l)": 100, "Food(s)": 30, "Ore": 500, "Metal": 1200 },
+      "Variants": [
+        { "Id": "control", "Name": "Control centre", "Model": "Colony_core_control", "Footprint": 70 },
+        { "Id": "station", "Name": "Research station", "Model": "Colony_core_station", "Footprint": 48 },
+        { "Id": "dome", "Name": "Regolith dome", "Model": "Colony_core_dome", "Footprint": 25 },
+        { "Id": "admin", "Name": "Administration block", "Model": "Colony_core_admin", "Footprint": 92 }
+      ]
+    },
+    {
+      "Id": "habitat", "Name": "Habitat", "BuildDays": 5, "Power": -1.5, "Housing": 4, "Footprint": 24,
+      "Cost": { "Metal": 400 },
+      "Storage": { "O2(g)": 80, "LiOH(s)": 140, "H2O(l)": 300, "Food(s)": 80 },
+      "Variants": [
+        { "Id": "dome", "Name": "Geodesic dome", "Model": "Colony_habitat_dome", "Footprint": 24 },
+        { "Id": "regolith", "Name": "Regolith-covered hab", "Model": "Colony_habitat_regolith", "Footprint": 35 },
+        { "Id": "cylinder", "Name": "Cylinder hab", "Model": "Colony_habitat_cylinder", "Footprint": 24 },
+        { "Id": "barracks", "Name": "Barracks", "Model": "Colony_habitat_barracks", "Footprint": 48 },
+        { "Id": "hut", "Name": "Utility hut", "Model": "Colony_habitat_hut", "Footprint": 33 }
+      ]
+    },
+    {
+      "Id": "solar", "Name": "Solar field", "BuildDays": 2, "Power": 6, "Cost": { "Metal": 150 }, "Footprint": 32, "Level": true,
+      "Variants": [
+        { "Id": "farm", "Name": "Solar farm", "Model": "Colony_solar_farm", "Footprint": 32 },
+        { "Id": "array", "Name": "Single array", "Model": "Colony_solar_array", "Footprint": 6 }
+      ]
+    },
+    {
+      "Id": "drill", "Name": "Drill", "BuildDays": 4, "Power": -4, "Mined": "Ore", "Footprint": 8,
+      "Cost": { "Metal": 300 },
+      "Out": { "Ore": 500 },
+      "Storage": { "Ore": 1000 },
+      "Variants": [
+        { "Id": "tower", "Name": "Drill tower", "Model": "Colony_drill_tower", "Footprint": 8 },
+        { "Id": "vessel", "Name": "Pressure vessel", "Model": "Colony_drill_vessel", "Footprint": 6 },
+        { "Id": "derrick", "Name": "Derrick", "Model": "Colony_drill_derrick", "Footprint": 33 }
+      ]
+    },
+    {
+      "Id": "smelter", "Name": "Smelter", "BuildDays": 4, "Power": -5, "Footprint": 12,
+      "Cost": { "Metal": 350 },
+      "In": { "Ore": 400 }, "Out": { "Metal": 120 },
+      "Storage": { "Metal": 1200 },
+      "Variants": [
+        { "Id": "columns", "Name": "Cracking columns", "Model": "Colony_smelter_columns", "Footprint": 12 },
+        { "Id": "reactor", "Name": "Reactor plant", "Model": "Colony_smelter_reactor", "Footprint": 30 },
+        { "Id": "line", "Name": "Furnace line", "Model": "Colony_smelter_line", "Footprint": 22 },
+        { "Id": "plant", "Name": "Lunar plant", "Model": "Colony_smelter_plant", "Footprint": 66 },
+        { "Id": "works", "Name": "Works", "Model": "Colony_smelter_works", "Footprint": 48 }
+      ]
+    },
+    // Model: a static object, the game's own (its launch pad) or one ported from a KSP mod (Colony_<id>_<variant>,
+    // made at the export; absent: that look is not offered, and with none the building
+    // shows on the board only). Footprint: the radius it keeps clear about it, m. Level: its ground is levelled (a
+    // body has few such places). LaunchSite: it is a launch pad of its body, as the game's own are. Variants: the
+    // looks the player picks from when putting one down; a variant may give any of its kind's figures (Power,
+    // Housing, BuildDays, Cost, Storage, In, Out) to differ from it. All are looks only for now.
+    {
+      "Id": "pad", "Name": "Launch pad", "BuildDays": 6, "Power": -1,
+      "Cost": { "Metal": 300 },
+      "Model": "CoreLaunchPadA_Prefab_LaunchPadA", "Footprint": 110, "Level": true, "LaunchSite": true
+    }
+  ]
+}

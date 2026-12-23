@@ -1,0 +1,39 @@
+<Assets>
+  <!-- ksc-site.xml for the Kerbol system (made on the player's machine, tools/port_kerbol.py): the space center on Kerbin, its launch pad where KSP's is.
+       Kerbin is 600 km in radius, so the site's centre, 600 m west and 100 m north of the pad, is further in degrees
+       than on Earth. -->
+  <AtmosphericBody Id="Kerbin" Modify="Patch">
+    <Locations Modify="Extend">
+      <!-- Kerbin already names a bare KSC, a little off KSP's place: patched, not added. -->
+      <Landmark Key="KSC" Modify="Patch">
+        <Latitude Degrees="-0.0972" />
+        <Longitude Degrees="-74.5577" />
+        <StaticObject Ref="Ksc1Deck_L1" />
+      </Landmark>
+    </Locations>
+    <!-- Level ground under the site, as in ksc-site.xml. The game applies terrain modifiers only where a body has
+         biomes and biome materials: Kerbin has a one-biome skeleton for that (a ground-detail overlay
+         replaces its biomes), so the decal extends its modifiers and names no biome (= every biome). -->
+    <Terrain Modify="Patch">
+      <ProceduralModifiers Modify="Patch">
+        <Modifiers Modify="Extend">
+          <Decal Key="LaunchSite_KSC">
+            <Amplitude Value="0" />
+            <Order Value="9999" />
+            <Radius Value="4500" />
+            <Rotation Degrees="0" />
+            <Location Key="KSC">
+              <Latitude Degrees="-0.08765" />
+              <Longitude Degrees="-74.6150" />
+            </Location>
+            <!-- Metres, whatever the attribute says (as on Earth): about the ground the site stands on. -->
+            <AltitudeOffset Km="70" />
+            <SmoothFactor Value="0.69" />
+            <Additive Value="false" />
+            <HeightMap Ref="Circle"/>
+          </Decal>
+        </Modifiers>
+      </ProceduralModifiers>
+    </Terrain>
+  </AtmosphericBody>
+</Assets>

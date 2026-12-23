@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- KSP1's space-center ambience (birds by day, night sounds by night), read from the player's install at
+     the export.
+     Played by Ksc.Birds while the camera is at the space center. A sound whose file is not there is not played. -->
+<Assets>
+    <SoundFile Id="KsaReprogrammed.KscAmbienceDay" Path="Sounds/KspKscAmbienceDay.fsb" StreamFromDisk="true" TwoD="true">
+        <Loop RandomStartTime="true"/>
+    </SoundFile>
+    <Sound Id="KsaReprogrammed.KscAmbienceDay" Priority="125" SimSpeed="OnlyLower">
+        <Channel Ref="AmbienceChannel" />
+        <SoundFiles>
+            <SoundFile Ref="KsaReprogrammed.KscAmbienceDay" />
+        </SoundFiles>
+        <FadeIn Time="2" />
+        <FadeOut Time="1.5" />
+        <Params>
+            <Param Type="Volume" Mode="Reverse" Name="Height" InMin="400" InMax="2000" OutMin="0" OutMax="1"/>
+            <Param Type="Lpf" Mode="Reverse" Name="Height" InMin="400" InMax="2000" OutMin="1500" OutMax="18000"/>
+        </Params>
+    </Sound>
+    <SoundFile Id="KsaReprogrammed.KscAmbienceNight" Path="Sounds/KspKscAmbienceNight.fsb" StreamFromDisk="true" TwoD="true">
+        <Loop RandomStartTime="true"/>
+    </SoundFile>
+    <Sound Id="KsaReprogrammed.KscAmbienceNight" Priority="125" SimSpeed="OnlyLower">
+        <Channel Ref="AmbienceChannel" />
+        <SoundFiles>
+            <SoundFile Ref="KsaReprogrammed.KscAmbienceNight" />
+        </SoundFiles>
+        <FadeIn Time="2" />
+        <FadeOut Time="1.5" />
+        <Params>
+            <Param Type="Volume" Mode="Reverse" Name="Height" InMin="400" InMax="2000" OutMin="0" OutMax="1"/>
+            <Param Type="Lpf" Mode="Reverse" Name="Height" InMin="400" InMax="2000" OutMin="1500" OutMax="18000"/>
+        </Params>
+    </Sound>
+    <!-- Inside the buildings, as in KSP1 (played by KscMusic): the halls' ambience under the
+         construction playlist, the research building's and Mission Control's themes. Half a second in and out, KSP1's
+         crossfade. -->
+    <SoundFile Id="KsaReprogrammed.Ambience.Vab" Path="Sounds/KspVabAmbience.fsb" StreamFromDisk="true" TwoD="true">
+        <Loop RandomStartTime="true"/>
+    </SoundFile>
+    <Sound Id="KsaReprogrammed.Ambience.Vab" SimSpeed="Ignore">
+        <Channel Ref="AmbienceChannel" />
+        <SoundFiles>
+            <SoundFile Ref="KsaReprogrammed.Ambience.Vab" />
+        </SoundFiles>
+        <FadeIn Time="0.5" />
+        <FadeOut Time="0.5" />
+    </Sound>
+    <SoundFile Id="KsaReprogrammed.Ambience.Sph" Path="Sounds/KspSphAmbience.fsb" StreamFromDisk="true" TwoD="true">
+        <Loop RandomStartTime="true"/>
+    </SoundFile>
+    <Sound Id="KsaReprogrammed.Ambience.Sph" SimSpeed="Ignore">
+        <Channel Ref="AmbienceChannel" />
+        <SoundFiles>
+            <SoundFile Ref="KsaReprogrammed.Ambience.Sph" />
+        </SoundFiles>
+        <FadeIn Time="0.5" />
+        <FadeOut Time="0.5" />
+    </Sound>
+    <SoundFile Id="KsaReprogrammed.Music.Research" Path="Sounds/KspResearchMusic.fsb" StreamFromDisk="true" TwoD="true">
+        <Loop/>
+    </SoundFile>
+    <Sound Id="KsaReprogrammed.Music.Research" SimSpeed="Ignore">
+        <Channel Ref="MusicChannel" />
+        <SoundFiles>
+            <SoundFile Ref="KsaReprogrammed.Music.Research" />
+        </SoundFiles>
+        <FadeIn Time="0.5" />
+        <FadeOut Time="0.5" />
+    </Sound>
+    <SoundFile Id="KsaReprogrammed.Music.Mission" Path="Sounds/KspMissionControlMusic.fsb" StreamFromDisk="true" TwoD="true">
+        <Loop/>
+    </SoundFile>
+    <Sound Id="KsaReprogrammed.Music.Mission" SimSpeed="Ignore">
+        <Channel Ref="MusicChannel" />
+        <SoundFiles>
+            <SoundFile Ref="KsaReprogrammed.Music.Mission" />
+        </SoundFiles>
+        <FadeIn Time="0.5" />
+        <FadeOut Time="0.5" />
+    </Sound>
+    <SoundFile Id="KsaReprogrammed.Music.Astronaut" Path="Sounds/KspAstronautMusic.fsb" StreamFromDisk="true" TwoD="true">
+        <Loop/>
+    </SoundFile>
+    <Sound Id="KsaReprogrammed.Music.Astronaut" SimSpeed="Ignore">
+        <Channel Ref="MusicChannel" />
+        <SoundFiles>
+            <SoundFile Ref="KsaReprogrammed.Music.Astronaut" />
+        </SoundFiles>
+        <FadeIn Time="0.5" />
+        <FadeOut Time="0.5" />
+    </Sound>
+    <SoundFile Id="KsaReprogrammed.Construction.1" Path="Sounds/KspConstruction1.fsb" StreamFromDisk="true" TwoD="true" />
+    <Sound Id="KsaReprogrammed.Construction.1" SimSpeed="Ignore">
+        <Channel Ref="MusicChannel" />
+        <SoundFiles>
+            <SoundFile Ref="KsaReprogrammed.Construction.1" />
+        </SoundFiles>
+        <FadeOut Time="0.5" />
+    </Sound>
+    <SoundFile Id="KsaReprogrammed.Construction.2" Path="Sounds/KspConstruction2.fsb" StreamFromDisk="true" TwoD="true" />
+    <Sound Id="KsaReprogrammed.Construction.2" SimSpeed="Ignore">
+        <Channel Ref="MusicChannel" />
+        <SoundFiles>
+            <SoundFile Ref="KsaReprogrammed.Construction.2" />
+        </SoundFiles>
+        <FadeOut Time="0.5" />
+    </Sound>
+    <SoundFile Id="KsaReprogrammed.Construction.3" Path="Sounds/KspConstruction3.fsb" StreamFromDisk="true" TwoD="true" />
+    <Sound Id="KsaReprogrammed.Construction.3" SimSpeed="Ignore">
+        <Channel Ref="MusicChannel" />
+        <SoundFiles>
+            <SoundFile Ref="KsaReprogrammed.Construction.3" />
+        </SoundFiles>
+        <FadeOut Time="0.5" />
+    </Sound>
+    <SoundFile Id="KsaReprogrammed.Construction.4" Path="Sounds/KspConstruction4.fsb" StreamFromDisk="true" TwoD="true" />
+    <Sound Id="KsaReprogrammed.Construction.4" SimSpeed="Ignore">
+        <Channel Ref="MusicChannel" />
+        <SoundFiles>
+            <SoundFile Ref="KsaReprogrammed.Construction.4" />
+        </SoundFiles>
+        <FadeOut Time="0.5" />
+    </Sound>
+    <SoundFile Id="KsaReprogrammed.Construction.5" Path="Sounds/KspConstruction5.fsb" StreamFromDisk="true" TwoD="true" />
+    <Sound Id="KsaReprogrammed.Construction.5" SimSpeed="Ignore">
+        <Channel Ref="MusicChannel" />
+        <SoundFiles>
+            <SoundFile Ref="KsaReprogrammed.Construction.5" />
+        </SoundFiles>
+        <FadeOut Time="0.5" />
+    </Sound>
+    <SoundFile Id="KsaReprogrammed.Construction.6" Path="Sounds/KspConstruction6.fsb" StreamFromDisk="true" TwoD="true" />
+    <Sound Id="KsaReprogrammed.Construction.6" SimSpeed="Ignore">
+        <Channel Ref="MusicChannel" />
+        <SoundFiles>
+            <SoundFile Ref="KsaReprogrammed.Construction.6" />
+        </SoundFiles>
+        <FadeOut Time="0.5" />
+    </Sound>
+</Assets>

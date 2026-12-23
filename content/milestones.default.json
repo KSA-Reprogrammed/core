@@ -1,0 +1,563 @@
+{
+  "Definitions": [
+    {
+      "Id": "FirstLaunch",
+      "Event": "FirstLaunch",
+      "Title": "First Launch",
+      "ShortTitle": "Launch",
+      "Headline": "First craft left the pad.",
+      "HeadlineKey": "#autoLOC_296348",
+      "Objective": "Launch a craft",
+      "Scope": "Global",
+      "Body": "@home",
+      "HomeScore": 0.1,
+      "OtherScore": 0.1,
+      "Intro": true
+    },
+    {
+      "Id": "ReachSpace",
+      "Event": "ReachSpace",
+      "Title": "Space Reached",
+      "ToastTitle": "We're in space!",
+      "ShortTitle": "Space",
+      "Headline": "First craft reached space.",
+      "HeadlineKey": "#autoLOC_297725",
+      "Objective": "Reach space",
+      "Scope": "Global",
+      "Body": "@home",
+      "HomeScore": 0.8,
+      "OtherScore": 0.8,
+      "Intro": true
+    },
+    {
+      "Id": "CrewRecovery",
+      "Event": "CrewRecovery",
+      "Title": "First Crew Recovery",
+      "ShortTitle": "Crew Recovery",
+      "Headline": "First crew came home safely.",
+      "HeadlineKey": "#autoLOC_296238",
+      "Objective": "Recover a crew",
+      "Scope": "Global",
+      "Body": "@home",
+      "HomeScore": 0.1,
+      "OtherScore": 0.1
+    },
+    {
+      "Id": "AltitudeRecord",
+      "Event": "AltitudeRecord",
+      "Title": "Altitude",
+      "ShortTitle": "Altitude",
+      "Headline": "Altitude mark passed: {value}.",
+      "HeadlineKey": "#autoLOC_297833",
+      "Objective": "Set an altitude mark",
+      "Scope": "Global",
+      "Body": "@home",
+      "HomeScore": 2,
+      "OtherScore": 2
+    },
+    {
+      "Id": "SpeedRecord",
+      "Event": "SpeedRecord",
+      "Title": "Speed",
+      "ShortTitle": "Speed",
+      "Headline": "Speed mark passed: {value}.",
+      "HeadlineKey": "#autoLOC_298174",
+      "Objective": "Set a speed mark",
+      "Scope": "Global",
+      "Body": "@home",
+      "HomeScore": 2,
+      "OtherScore": 2
+    },
+    {
+      "Id": "DistanceRecord",
+      "Event": "DistanceRecord",
+      "Title": "Distance",
+      "ShortTitle": "Distance",
+      "Headline": "Distance mark passed: {value}.",
+      "HeadlineKey": "#autoLOC_298052",
+      "Objective": "Set a distance mark",
+      "Scope": "Global",
+      "Body": "@home",
+      "HomeScore": 2,
+      "OtherScore": 2
+    },
+    {
+      "Id": "DepthRecord",
+      "Event": "DepthRecord",
+      "Title": "Depth",
+      "ShortTitle": "Depth",
+      "Headline": "Ocean depth mark passed: {value}.",
+      "HeadlineKey": "#autoLOC_297943",
+      "Objective": "Set a depth mark",
+      "Scope": "Global",
+      "Body": "@home",
+      "Requires": "Ocean",
+      "HomeScore": 2,
+      "OtherScore": 2
+    },
+    {
+      "Id": "Orbit",
+      "Event": "Orbit",
+      "Title": "Orbit",
+      "ShortTitle": "Orbit",
+      "Headline": "Achieved orbit around {body}.",
+      "HeadlineKey": "#autoLOC_6001940",
+      "HomeHeadline": "Achieved home orbit.",
+      "HomeHeadlineKey": "#autoLOC_6001939",
+      "Objective": "Orbit {body}",
+      "HomeScore": 1,
+      "OtherScore": 0.8,
+      "Intro": true,
+      "Exploration": [
+        {
+          "At": "Home",
+          "Rank": 1,
+          "Order": 1,
+          "Block": "Always"
+        },
+        {
+          "At": "Away",
+          "Rank": 2,
+          "Order": 1,
+          "Block": "Always",
+          "UnreachedRank": 2,
+          "Complements": [
+            "Science",
+            "Spacewalk",
+            "Landing",
+            "ReturnFromOrbit"
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "Escape",
+      "Event": "Escape",
+      "Title": "Escape",
+      "ShortTitle": "Escape",
+      "Headline": "Escaped gravity well of {body}.",
+      "HeadlineKey": "#autoLOC_295242",
+      "Objective": "Escape {body}",
+      "Requires": "NonStar",
+      "HomeScore": 1.1,
+      "OtherScore": 0.6,
+      "Exploration": [
+        {
+          "At": "Home",
+          "Rank": 5,
+          "AllHomeMoons": true
+        }
+      ]
+    },
+    {
+      "Id": "Landing",
+      "Event": "Landing",
+      "Title": "Landing",
+      "ShortTitle": "Land",
+      "Headline": "Touched down on {body}.",
+      "HeadlineKey": "#autoLOC_6001944",
+      "HomeHeadline": "Touched down back home.",
+      "HomeHeadlineKey": "#autoLOC_6001943",
+      "Objective": "Land on {body}",
+      "Requires": "Surface, NonStar",
+      "HomeScore": 0.1,
+      "OtherScore": 1.5,
+      "Exploration": [
+        {
+          "At": "Away",
+          "Rank": 4,
+          "Order": 2,
+          "Block": "Always",
+          "Complements": [
+            "SurfaceEva",
+            "FlagPlant",
+            "ReturnFromSurface"
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "Splashdown",
+      "Event": "Splashdown",
+      "Title": "Splashdown",
+      "ShortTitle": "Splash",
+      "Headline": "Splashed down on {body}.",
+      "HeadlineKey": "#autoLOC_6001946",
+      "HomeHeadline": "Splashed down at home.",
+      "HomeHeadlineKey": "#autoLOC_6001945",
+      "Objective": "Splash down at {body}",
+      "Requires": "Ocean, NonStar",
+      "HomeScore": 0.3,
+      "OtherScore": 1.5,
+      "Exploration": [
+        {
+          "At": "Away",
+          "Rank": 4,
+          "Block": "Always",
+          "Complements": [
+            "SurfaceEva",
+            "FlagPlant",
+            "ReturnFromSurface"
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "Science",
+      "Event": "Science",
+      "Title": "Science",
+      "ToastTitle": "First data from {body}!",
+      "ShortTitle": "Science",
+      "Headline": "First science gathered at {body}.",
+      "HeadlineKey": "#autoLOC_6001950",
+      "HomeHeadline": "First home science gathered.",
+      "HomeHeadlineKey": "#autoLOC_6001949",
+      "Objective": "Collect science at {body}",
+      "HomeScore": 0.2,
+      "OtherScore": 0.6,
+      "Intro": true,
+      "Exploration": [
+        {
+          "At": "Away",
+          "Rank": 3,
+          "Block": "Always",
+          "Complements": [
+            "SurfaceEva",
+            "ReturnFromOrbit",
+            "ReturnFromFlyby"
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "Rendezvous",
+      "Event": "Rendezvous",
+      "Title": "Rendezvous",
+      "ShortTitle": "Meet",
+      "Headline": "Orbital rendezvous near {body}.",
+      "HeadlineKey": "#autoLOC_298266",
+      "Objective": "Rendezvous near {body}",
+      "HomeScore": 1,
+      "OtherScore": 0.8,
+      "Exploration": [
+        {
+          "At": "Any",
+          "Rank": 5,
+          "Gate": "Rendezvous"
+        }
+      ]
+    },
+    {
+      "Id": "Docking",
+      "Event": "Docking",
+      "Title": "Docking",
+      "ShortTitle": "Dock",
+      "Headline": "Completed docking at {body}.",
+      "HeadlineKey": "#autoLOC_296294",
+      "Objective": "Dock near {body}",
+      "HomeScore": 0.3,
+      "OtherScore": 0.8,
+      "Exploration": [
+        {
+          "At": "Any",
+          "Rank": 5,
+          "Gate": "Docking"
+        }
+      ]
+    },
+    {
+      "Id": "Spacewalk",
+      "Event": "Spacewalk",
+      "Title": "Spacewalk",
+      "ShortTitle": "EVA",
+      "Headline": "Orbital EVA around {body}.",
+      "HeadlineKey": "#autoLOC_298311",
+      "Objective": "Spacewalk near {body}",
+      "HomeScore": 0.6,
+      "OtherScore": 0.6,
+      "Exploration": [
+        {
+          "At": "Home",
+          "Rank": 2,
+          "Gate": "Eva",
+          "CrewedVisit": true,
+          "Block": "Always",
+          "Complements": [
+            "Rendezvous",
+            "CrewTransfer",
+            "ReturnFromOrbit"
+          ]
+        },
+        {
+          "At": "Away",
+          "Rank": 3,
+          "Gate": "Eva",
+          "CrewedVisit": true,
+          "Block": "Always",
+          "Complements": [
+            "Rendezvous",
+            "CrewTransfer",
+            "ReturnFromOrbit",
+            "ReturnFromFlyby"
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "SurfaceEva",
+      "Event": "SurfaceEva",
+      "Title": "Surface EVA",
+      "ShortTitle": "Walk",
+      "Headline": "Surface EVA on {body}.",
+      "HeadlineKey": "#autoLOC_6001956",
+      "HomeHeadline": "Surface EVA conducted at home.",
+      "HomeHeadlineKey": "#autoLOC_6001955",
+      "Objective": "Walk on {body}",
+      "Requires": "Surface, NonStar",
+      "HomeScore": 0.2,
+      "OtherScore": 0.6,
+      "Exploration": [
+        {
+          "At": "Away",
+          "Rank": 5,
+          "Gate": "Eva",
+          "CrewedVisit": true
+        }
+      ]
+    },
+    {
+      "Id": "FlagPlant",
+      "Event": "FlagPlant",
+      "Title": "Flag",
+      "ShortTitle": "Flag",
+      "Headline": "Planted first flag on {body}.",
+      "HeadlineKey": "#autoLOC_6001954",
+      "HomeHeadline": "Planted first flag at home.",
+      "HomeHeadlineKey": "#autoLOC_6001953",
+      "Objective": "Plant a flag on {body}",
+      "Requires": "Surface, NonStar",
+      "HomeScore": 0.2,
+      "OtherScore": 0.6,
+      "Exploration": [
+        {
+          "At": "Away",
+          "Rank": 5,
+          "Gate": "Eva",
+          "CrewedVisit": true
+        }
+      ]
+    },
+    {
+      "Id": "BaseConstruction",
+      "Event": "BaseConstruction",
+      "Title": "Base",
+      "ShortTitle": "Base",
+      "Headline": "Assembled first outpost on {body}.",
+      "HeadlineKey": "#autoLOC_295188",
+      "Objective": "Assemble a base on {body}",
+      "Requires": "Surface, NonStar",
+      "HomeScore": 0.3,
+      "OtherScore": 0.8,
+      "Outlier": true,
+      "Exploration": [
+        {
+          "At": "Away",
+          "Rank": 5,
+          "Gate": "Docking",
+          "CrewedVisit": true,
+          "Deferred": true
+        }
+      ]
+    },
+    {
+      "Id": "StationConstruction",
+      "Event": "StationConstruction",
+      "Title": "Station",
+      "ShortTitle": "Station",
+      "Headline": "Assembled first station at {body}.",
+      "HeadlineKey": "#autoLOC_298375",
+      "Objective": "Assemble a station near {body}",
+      "HomeScore": 0.8,
+      "OtherScore": 0.8,
+      "Outlier": true,
+      "Exploration": [
+        {
+          "At": "Any",
+          "Rank": 5,
+          "Gate": "Docking",
+          "CrewedVisit": true,
+          "Deferred": true
+        }
+      ]
+    },
+    {
+      "Id": "CrewTransfer",
+      "Event": "CrewTransfer",
+      "Title": "Crew Transfer",
+      "ShortTitle": "Crew Transfer",
+      "Headline": "Transferred crew near {body}.",
+      "HeadlineKey": "#autoLOC_296191",
+      "Objective": "Transfer crew near {body}",
+      "HomeScore": 0.3,
+      "OtherScore": 0.8,
+      "Exploration": [
+        {
+          "At": "Any",
+          "Rank": 5,
+          "Gate": "Rendezvous",
+          "CrewedVisit": true,
+          "Requires": "Rendezvous"
+        }
+      ]
+    },
+    {
+      "Id": "ReturnFromOrbit",
+      "Event": "ReturnFromOrbit",
+      "Title": "Orbit Return",
+      "ShortTitle": "Orbit Return",
+      "Headline": "Returned home from {body} orbit.",
+      "HeadlineKey": "#autoLOC_6001948",
+      "HomeHeadline": "Returned safely from home orbit.",
+      "HomeHeadlineKey": "#autoLOC_6001947",
+      "Objective": "Return from {body} orbit",
+      "Requires": "NonStar",
+      "HomeScore": 1,
+      "OtherScore": 0.8,
+      "Exploration": [
+        {
+          "At": "Home",
+          "Rank": 3,
+          "Order": 5,
+          "Block": "NearHome",
+          "Complements": [
+            "Rendezvous",
+            "Docking",
+            "CrewTransfer"
+          ]
+        },
+        {
+          "At": "Away",
+          "Rank": 4,
+          "Order": 5,
+          "Block": "NearHome",
+          "Complements": [
+            "Rendezvous",
+            "Docking",
+            "CrewTransfer"
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "Flight",
+      "Event": "Flight",
+      "Title": "Atmospheric Flight",
+      "ShortTitle": "Fly",
+      "Headline": "Atmospheric flight at {body}.",
+      "HeadlineKey": "#autoLOC_6001938",
+      "Objective": "Fly over {body}",
+      "Body": "@away",
+      "Requires": "Atmosphere, NonStar",
+      "HomeScore": 0.5,
+      "OtherScore": 1.2,
+      "Exploration": [
+        {
+          "At": "Away",
+          "Rank": 3,
+          "Block": "Always",
+          "Complements": [
+            "Landing",
+            "Splashdown"
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "Suborbit",
+      "Event": "Suborbit",
+      "Title": "Suborbit",
+      "ShortTitle": "Suborbit",
+      "Headline": "Suborbital arc over {body}.",
+      "HeadlineKey": "#autoLOC_6001942",
+      "Objective": "Fly suborbital at {body}",
+      "Body": "@away",
+      "HomeScore": 0.8,
+      "OtherScore": 1
+    },
+    {
+      "Id": "Flyby",
+      "Event": "Flyby",
+      "Title": "Flyby",
+      "ShortTitle": "Flyby",
+      "Headline": "First flyby of {body}.",
+      "HeadlineKey": "#autoLOC_295360",
+      "Objective": "Fly by {body}",
+      "Body": "@away",
+      "Requires": "NonStar",
+      "HomeScore": 0.8,
+      "OtherScore": 1,
+      "Exploration": [
+        {
+          "At": "Away",
+          "Rank": 1,
+          "Order": 0,
+          "Block": "Always",
+          "UnreachedRank": 1,
+          "Complements": [
+            "Orbit",
+            "Science",
+            "ReturnFromFlyby"
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "ReturnFromFlyby",
+      "Event": "ReturnFromFlyby",
+      "Title": "Flyby Return",
+      "ShortTitle": "Flyby Return",
+      "Headline": "Returned home after {body} flyby.",
+      "HeadlineKey": "#autoLOC_295665",
+      "Objective": "Return after a {body} flyby",
+      "Body": "@away",
+      "Requires": "NonStar",
+      "HomeScore": 0.8,
+      "OtherScore": 1,
+      "Exploration": [
+        {
+          "At": "Away",
+          "Rank": 4,
+          "Order": 6,
+          "Block": "NearHome",
+          "Complements": [
+            "Rendezvous",
+            "Docking",
+            "CrewTransfer"
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "ReturnFromSurface",
+      "Event": "ReturnFromSurface",
+      "Title": "Surface Return",
+      "ShortTitle": "Surface Return",
+      "Headline": "Returned home from {body} ground.",
+      "HeadlineKey": "#autoLOC_295693",
+      "Objective": "Return from {body} surface",
+      "Body": "@away",
+      "Requires": "Surface, NonStar",
+      "HomeScore": 0.1,
+      "OtherScore": 1.5,
+      "AtmosphericOutlier": true,
+      "Exploration": [
+        {
+          "At": "Away",
+          "Rank": 5,
+          "Order": 4,
+          "DeferWithAtmosphere": true
+        }
+      ]
+    }
+  ]
+}
