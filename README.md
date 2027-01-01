@@ -63,7 +63,7 @@ dotnet test tests/Campaign.Core.Tests
 dotnet test tests/Vab.Core.Tests
 ```
 
-Building the full solution also requires your own copy of KSA (build 2026.12.7.6067) and the StarMap 0.5.4 mod loader:
+Building the full solution also requires your own copy of KSA (build 2026.12.16.6121) and the StarMap 0.5.4 mod loader:
 
 1. Extract a [StarMap release](https://github.com/StarMapLoader/StarMap/releases) into `.local/loader`.
 2. Set the `KSA_PATH` environment variable to the directory containing `KSA.dll`.
