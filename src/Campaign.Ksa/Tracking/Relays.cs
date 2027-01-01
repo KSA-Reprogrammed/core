@@ -207,20 +207,23 @@ internal static class Relays
 
     /// <summary>
     /// A vessel's way home now, as the game's network has routes: whether it has one, the vessel its signal goes to
-    /// first (none: straight to the station) and the hops it counts, the last one home included.
+    /// first (none: straight to the station), the hops it counts, the last one home included, and what is left of the
+    /// signal at home.
     /// </summary>
-    internal static (bool Linked, Vehicle? Via, int Hops) Route(Vehicle vessel)
+    internal static (bool Linked, Vehicle? Via, int Hops, double Strength) Route(Vehicle vessel)
     {
         double seconds = Universe.GetElapsedSeconds();
         if (At(seconds) is not { } net) return default;
         // A relay's own way is the network's, worked out with the rest.
         int self = Array.IndexOf(net.Of.Vessels, vessel);
         if (self >= 0)
-            return (net.Routes.Hops[self] > 0, net.Routes.Next[self] is >= 0 and var next ? net.Of.Vessels[next] : null, net.Routes.Hops[self]);
+            return (net.Routes.Hops[self] > 0, net.Routes.Next[self] is >= 0 and var next ? net.Of.Vessels[next] : null, net.Routes.Hops[self],
+                net.Routes.Upstream[self]);
         double power = SignalPower(vessel);
         var link = Link(vessel, seconds, power, out _, out int relay, out _);
-        return LinkRules.Strength(net.Of.Link, power, link) > 0
-            ? (true, relay >= 0 ? net.Of.Vessels[relay] : null, relay >= 0 ? net.Routes.Hops[relay] + 1 : 1) : default;
+        double strength = LinkRules.Strength(net.Of.Link, power, link);
+        return strength > 0
+            ? (true, relay >= 0 ? net.Of.Vessels[relay] : null, relay >= 0 ? net.Routes.Hops[relay] + 1 : 1, strength) : default;
     }
 
     /// <summary>

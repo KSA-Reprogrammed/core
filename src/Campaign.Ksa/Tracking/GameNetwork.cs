@@ -20,51 +20,67 @@ namespace Campaign.Ksa;
 /// </summary>
 internal static class GameNetwork
 {
-    private static readonly AccessTools.FieldRef<CelestialSystem?> BuiltFor = Field<CelestialSystem?>("_builtFor");
-    private static readonly AccessTools.FieldRef<Vehicle?[]> VehicleOf = Field<Vehicle?[]>("_vehicleOf");
-    private static readonly AccessTools.FieldRef<Antenna?[]> AntennaOf = Field<Antenna?[]>("_antennaOf");
+    // The game keeps a solve's nodes and vessels in a frame of its own, filled on the main thread and solved on a
+    // worker: our routes are worked out as it is filled, and handed over where the game would work out its own.
+    private static readonly Type Frame = typeof(CommsNetwork).Assembly.GetType("KSA.CommsSolveFrame")!;
+    private static readonly AccessTools.FieldRef<object, CommsNode[]> NodesOf = AccessTools.FieldRefAccess<CommsNode[]>(Frame, "Nodes");
+    private static readonly AccessTools.FieldRef<object, int> CountOf = AccessTools.FieldRefAccess<int>(Frame, "NodeCount");
+    private static readonly AccessTools.FieldRef<object, Vehicle?[]> VehiclesOf = AccessTools.FieldRefAccess<Vehicle?[]>(Frame, "VehicleOf");
+    private static readonly AccessTools.FieldRef<object, Antenna?[]> AntennasOf = AccessTools.FieldRefAccess<Antenna?[]>(Frame, "AntennaOf");
+    private static readonly System.Reflection.FieldInfo Shown = AccessTools.Field(typeof(CommsNetwork), "_shown");
+    private static readonly System.Reflection.FieldInfo FixedNodes = AccessTools.Field(typeof(CommsNetwork), "_fixed");
+    private static readonly object NoStations = AccessTools.Field(FixedNodes.FieldType, "Empty").GetValue(null)!;
     private static readonly Dictionary<Vehicle, int> nodeOf = new(ReferenceEqualityComparer.Instance);
-
-    private static AccessTools.FieldRef<T> Field<T>(string name) => AccessTools.StaticFieldRefAccess<T>(AccessTools.Field(typeof(CommsNetwork), name));
+    private static CommsNode[] solvedNodes = [];
+    private static CommsRoute[] solved = [];
+    private static int solvedCount;
 
     internal static void Install(Harmony harmony)
     {
         var scale = new HarmonyMethod(typeof(GameNetwork), nameof(Scale));
         harmony.Patch(AccessTools.Method(typeof(CommsRules), nameof(CommsRules.VehiclePower)), postfix: scale);
         harmony.Patch(AccessTools.Method(typeof(CommsRules), nameof(CommsRules.StationPower)), postfix: scale);
-        harmony.Patch(AccessTools.Method(typeof(CommsGraph), nameof(CommsGraph.Solve)), prefix: new HarmonyMethod(typeof(GameNetwork), nameof(Solve)));
+        harmony.Patch(AccessTools.Method(typeof(CommsNetwork), "Gather"), postfix: new HarmonyMethod(typeof(GameNetwork), nameof(AfterGather)));
+        // Both of the game's ways of routing, fewest hops and strongest signal, answer with ours.
+        var solve = new HarmonyMethod(typeof(GameNetwork), nameof(Solve));
+        harmony.Patch(AccessTools.Method(typeof(CommsGraph), nameof(CommsGraph.Solve)), prefix: solve);
+        harmony.Patch(AccessTools.Method(typeof(CommsGraph), nameof(CommsGraph.SolveStrongest)), prefix: solve);
         harmony.Patch(AccessTools.Method(typeof(CommsGraph), nameof(CommsGraph.ExplainLoss)), prefix: new HarmonyMethod(typeof(GameNetwork), nameof(ExplainLoss)));
         harmony.Patch(AccessTools.Method(typeof(CommsNetwork), "HopBetween"), postfix: new HarmonyMethod(typeof(GameNetwork), nameof(AfterHop)));
     }
 
     /// <summary>The home body's stations changed: the game's network lists them again the next time it is worked out.</summary>
-    internal static void CountStationsAgain() => BuiltFor() = null;
+    internal static void CountStationsAgain() => FixedNodes.SetValue(null, NoStations);
 
     private static void Scale(ref double __result) => __result *= CampaignRuntime.SystemRangeScale;
 
     /// <summary>
-    /// In place of the game's own: every vessel's route, from the campaign's network at this instant. The game's
-    /// nodes are its stations, then its vessels with an antenna; a route says where a node's signal goes next.
+    /// Every vessel's route for the frame the game just filled, from the campaign's network at this instant. The
+    /// game's nodes are its stations, then its vessels with an antenna; a route says where a node's signal goes next.
     /// </summary>
-    private static bool Solve(ReadOnlySpan<CommsNode> nodes, Span<CommsRoute> routes)
+    private static void AfterGather(object frame)
     {
-        var vessels = VehicleOf();
-        var antennas = AntennaOf();
+        var nodes = NodesOf(frame);
+        int count = CountOf(frame);
+        var vessels = VehiclesOf(frame);
+        var antennas = AntennasOf(frame);
         var content = CampaignRuntime.Content;
+        if (solved.Length < nodes.Length) solved = new CommsRoute[nodes.Length];
+        (solvedNodes, solvedCount) = (nodes, count);
         // The station signals come home to: the campaign's, among the game's (one, unless a mod's body brings its own).
         var site = Relays.Station(Universe.GetElapsedSeconds())?.At;
         int home = -1;
         double nearest = double.PositiveInfinity;
         nodeOf.Clear();
-        for (int i = 0; i < nodes.Length; i++)
+        for (int i = 0; i < count; i++)
         {
             if (nodes[i].Type != CommsNodeType.Station)
             {
-                routes[i] = CommsRoute.Lost;
+                solved[i] = CommsRoute.Lost;
                 if (vessels[i] is { } vessel) nodeOf[vessel] = i;
                 continue;
             }
-            routes[i] = new(SignalStatus.Connected, -1, 0, i, -1);
+            solved[i] = new(SignalStatus.Connected, -1, 0, i, -1, Strength: 1);
             var at = nodes[i].PositionEcl;
             double away = site is { } stands ? (new Core.Vector3d(at.X, at.Y, at.Z) - stands).LengthSquared : 0;
             if (away < nearest) (home, nearest) = (i, away);
@@ -76,13 +92,31 @@ internal static class GameNetwork
             // The antenna the game charges for relaying, and lights up as relaying, is the relay one.
             Relays.Antennas(vessel, content, out _, out var relay);
             antennas[node] = relay;
-            var (linked, via, hops) = Relays.Route(vessel);
+            var (linked, via, hops, strength) = Relays.Route(vessel);
             if (!linked) continue;
             int next = home;
             if (via is not null && !nodeOf.TryGetValue(via, out next)) continue;
-            routes[node] = new(SignalStatus.Connected, next, hops - ends, home, -1);
+            solved[node] = new(SignalStatus.Connected, next, hops - ends, home, -1, Strength: strength);
         }
         nodeOf.Clear();
+        // How far each signal travels, which the game's signal delay is counted from.
+        for (int i = 0; i < count; i++)
+        {
+            double length = 0;
+            for (int at = i, step = 0; solved[at].NextHop is >= 0 and var next && step < count; at = next, step++)
+                length += (nodes[next].PositionEcl - nodes[at].PositionEcl).Length();
+            if (length > 0) solved[i] = solved[i] with { PathLength = length };
+        }
+    }
+
+    /// <summary>
+    /// In place of the game's own, for the network's nodes only: what was worked out when they were gathered. The
+    /// game solves other sets of nodes too (its forecast of a signal to come), and those stay its own.
+    /// </summary>
+    private static bool Solve(ReadOnlySpan<CommsNode> nodes, Span<CommsRoute> routes)
+    {
+        if (nodes != solvedNodes.AsSpan(0, solvedCount)) return true;
+        solved.AsSpan(0, solvedCount).CopyTo(routes);
         return false;
     }
 
@@ -93,7 +127,9 @@ internal static class GameNetwork
     /// </summary>
     private static bool ExplainLoss(ReadOnlySpan<CommsNode> nodes, CommsOccluders occluders, ReadOnlySpan<CommsRoute> routes, int lost, ref CommsRoute __result)
     {
-        var vessels = VehicleOf();
+        var frame = Shown.GetValue(null)!;
+        if (nodes != NodesOf(frame).AsSpan(0, CountOf(frame))) return true;
+        var vessels = VehiclesOf(frame);
         var content = CampaignRuntime.Content;
         var rules = Universe.Rules.Comms;
         __result = CommsRoute.NothingInRange;
